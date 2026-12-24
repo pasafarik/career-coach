@@ -41,3 +41,4 @@ k uživatelům samo. Novou verzi vydává jen správce. Posláním návrhu souhl
 - **Žádné osobní údaje ani interní věci z firem,** ani v připomínkách. Příklady piš obecně.
 - **Nic nevymýšlej.** Ke každému číslu a tvrzení patří zdroj a datum.
 - **Piš česky, krátce a obyčejnými slovy.** Kouč uživatelce tyká a mluví o ní v ženském rodě, tak to nech.
+Zkouska navodu, nebude slouceno.
