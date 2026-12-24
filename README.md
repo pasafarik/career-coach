@@ -8,9 +8,10 @@ doložit, co to přineslo. Je psaný pro někoho, kdo s AI teprve začíná a ne
 ## Jak navrhnout vylepšení
 Vyber si, co je ti nejbližší. Claude k tomu nepotřebuješ.
 
-1. **Slovy.** Nahoře záložka **Issues** → **New issue**. Napiš, co ti nesedí nebo co bys přidal, stačí pár vět.
-2. **Úpravou textu v prohlížeči.** Otevři soubor, klikni na tužku, uprav text a dej **Commit changes…** → **Create a new branch
-   for this commit and start a pull request** → **Propose changes** → **Create pull request**.
+1. **Slovy.** Nahoře záložka **Issues** → **New issue** → **Nápad nebo chyba**. Napiš, co ti nesedí nebo co bys přidal, stačí pár vět.
+2. **Úpravou textu v prohlížeči.** Otevři soubor, klikni na tužku, uprav text a dej **Commit changes…**. V okně **přepni na druhou
+   možnost**, **Create a new branch for this commit and start a pull request** (první, předvolená, by program změnila rovnou bez schválení).
+   Pak **Propose changes** → **Create pull request**.
 3. **S vlastním Claude Code.** Otevři v něm celý projekt (ne jen složku `zdroj/`) a řekni, co chceš změnit. Pravidla si přečte
    sám z [CLAUDE.md](CLAUDE.md). Kontrola potřebuje Python 3 a Node.js; když je nemáš, proběhne na GitHubu.
 
