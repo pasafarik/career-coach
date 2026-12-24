@@ -1,0 +1,20 @@
+{
+  "model": "sonnet",
+  "effortLevel": "medium",
+  "permissions": {
+    "allow": [
+      "Edit(my/**)",
+      "Bash(date)",
+      "PowerShell(Get-Date)",
+      "Bash(cp -R program/templates/cs/my my)",
+      "Bash(cp -R program/templates/en/my my)",
+      "PowerShell(Copy-Item -Recurse program/templates/cs/my my)",
+      "PowerShell(Copy-Item -Recurse program/templates/en/my my)",
+      "Bash(cat program/templates/overview-1.html my/data.js program/templates/overview-2.html)",
+      "Bash(cat program/templates/overview-1.html my/data.js program/templates/overview-2.html > my/overview.html)",
+      "PowerShell(cmd /c copy /b /y program\\templates\\overview-1.html+my\\data.js+program\\templates\\overview-2.html my\\overview.html)",
+      "Bash(open my/overview.html)",
+      "PowerShell(start my\\overview.html)"
+    ]
+  }
+}

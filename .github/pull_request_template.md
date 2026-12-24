@@ -1,6 +1,7 @@
-**Co se mění a proč:**
+**What changes and why:**
 
-**Jak jsem to vyzkoušel:**
+**How I tried it out:**
 
-- [ ] Nejsou tu jména, osobní údaje ani interní věci z firem.
-- [ ] Čísla a tvrzení mají zdroj a datum.
+- [ ] There are no names, personal data or anything internal from companies.
+- [ ] Numbers and claims have a source and a date.
+- [ ] If I changed a sentence the coach says, I looked at the other languages too.

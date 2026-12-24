@@ -1,62 +1,62 @@
-// Posílá uvod.mp4 po částech (HTTP Range, odpověď 206). Cloudflare Pages to u statických souborů neumí a v Chromu
-// pak ve videu nejde přeskakovat (vrací se na začátek). Ostatní soubory jdou mimo (_routes.json).
-// Délku doplní build.py: soubor z ASSETS hlavičku Content-Length nemá (ověřeno 24. 12. 2026).
-const DELKA = 0/*DELKA_VIDEA*/;
+// Sends uvod.mp4 in parts (HTTP Range, answer 206). Cloudflare Pages can't do it for static files and seeking in the video then doesn't work in Chrome
+// (it jumps back to the start). Other files don't go through here (_routes.json).
+// build.py fills in the length: the file from ASSETS has no Content-Length header (verified 24 Dec 2026).
+const LENGTH = 0/*VIDEO_LENGTH*/;
 
 export default {
   async fetch(request, env) {
     if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
-    const soubor = await env.ASSETS.fetch(new Request(request.url));
-    if (soubor.status !== 200 || !soubor.body) return soubor;
+    const file = await env.ASSETS.fetch(new Request(request.url));
+    if (file.status !== 200 || !file.body) return file;
 
-    const delka = DELKA;
-    const h = new Headers(soubor.headers);
+    const length = LENGTH;
+    const h = new Headers(file.headers);
     h.set("Accept-Ranges", "bytes");
     h.set("Content-Type", "video/mp4");
     h.set("X-Robots-Tag", "noindex, nofollow");
     h.delete("Content-Encoding");
-    if (!delka) return new Response(soubor.body, { status: 200, headers: h });
+    if (!length) return new Response(file.body, { status: 200, headers: h });
 
     const m = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get("Range") || "").trim());
-    const podminka = request.headers.get("If-Range");
-    const cele = !m || (m[1] === "" && m[2] === "") || (podminka && podminka !== h.get("ETag"));
-    if (cele) {
-      if (request.method === "HEAD") { await soubor.body.cancel(); return new Response(null, { status: 200, headers: h }); }
-      return new Response(soubor.body, { status: 200, headers: h });
+    const condition = request.headers.get("If-Range");
+    const whole = !m || (m[1] === "" && m[2] === "") || (condition && condition !== h.get("ETag"));
+    if (whole) {
+      if (request.method === "HEAD") { await file.body.cancel(); return new Response(null, { status: 200, headers: h }); }
+      return new Response(file.body, { status: 200, headers: h });
     }
 
-    let od, po;
-    if (m[1] === "") { od = Math.max(0, delka - Number(m[2])); po = delka - 1; }
-    else { od = Number(m[1]); po = m[2] === "" ? delka - 1 : Math.min(Number(m[2]), delka - 1); }
-    if (od >= delka || od > po) {
-      await soubor.body.cancel();
-      return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${delka}` } });
+    let from, to;
+    if (m[1] === "") { from = Math.max(0, length - Number(m[2])); to = length - 1; }
+    else { from = Number(m[1]); to = m[2] === "" ? length - 1 : Math.min(Number(m[2]), length - 1); }
+    if (from >= length || from > to) {
+      await file.body.cancel();
+      return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${length}` } });
     }
-    h.set("Content-Range", `bytes ${od}-${po}/${delka}`);
-    h.set("Content-Length", String(po - od + 1));
-    if (request.method === "HEAD") { await soubor.body.cancel(); return new Response(null, { status: 206, headers: h }); }
+    h.set("Content-Range", `bytes ${from}-${to}/${length}`);
+    h.set("Content-Length", String(to - from + 1));
+    if (request.method === "HEAD") { await file.body.cancel(); return new Response(null, { status: 206, headers: h }); }
 
-    const { readable, writable } = new FixedLengthStream(po - od + 1);
-    vystrihni(soubor.body, writable, od, po).catch(() => {});
+    const { readable, writable } = new FixedLengthStream(to - from + 1);
+    cut(file.body, writable, from, to).catch(() => {});
     return new Response(readable, { status: 206, headers: h });
   },
 };
 
-async function vystrihni(telo, cil, od, po) {
-  const cti = telo.getReader(), pis = cil.getWriter();
-  let pozice = 0;
+async function cut(body, target, from, to) {
+  const read = body.getReader(), write = target.getWriter();
+  let position = 0;
   try {
-    while (pozice <= po) {
-      const { done, value } = await cti.read();
+    while (position <= to) {
+      const { done, value } = await read.read();
       if (done) break;
-      const zac = Math.max(0, od - pozice), kon = Math.min(value.byteLength, po + 1 - pozice);
-      if (kon > zac) await pis.write(value.subarray(zac, kon));
-      pozice += value.byteLength;
+      const start = Math.max(0, from - position), end = Math.min(value.byteLength, to + 1 - position);
+      if (end > start) await write.write(value.subarray(start, end));
+      position += value.byteLength;
     }
-    await pis.close();
+    await write.close();
   } catch (e) {
-    await pis.abort(e).catch(() => {});
+    await write.abort(e).catch(() => {});
   } finally {
-    await cti.cancel().catch(() => {});
+    await read.cancel().catch(() => {});
   }
 }

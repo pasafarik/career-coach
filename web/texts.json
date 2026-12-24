@@ -1,0 +1,96 @@
+{
+ "cs": {
+  "path": "",
+  "folder": "Kariera",
+  "claude_language": "czech",
+  "video": true,
+  "sentence": "Nainstaluj si kariérního kouče. Než něco spustíš, řekni mi, že se Claude zeptá na povolení a že mám kliknout Allow. Pak stáhni soubor {BASE_URL}/install.md do téhle složky příkazem (ve Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; na Macu: curl -fsSL -o install.md {BASE_URL}/install.md), ne nástrojem na čtení webu. Přečti ho celý a postupuj přesně podle něj.",
+  "install": {
+   "L_WRONG_PLACE": "Kouč běží jen v aplikaci Claude v záložce **Code** na tvém počítači. Nahoře klikni na záložku Code, pak na + New a vlož tam stejnou větu znovu.",
+   "L_CREATE_FOLDER": "Založím ti složku Kariera ve tvé domovské složce a přesunu se do ní. Claude se zeptá na povolení vytvořit složku a pak na přesun; obojí povol (Allow).",
+   "L_CONTINUE": "Až přesun potvrdíš, napiš ‚pokračuj‘.",
+   "L_PICK_FOLDER": "Klikni na + New, pod polem na zprávu vyber složku Kariera (je ve tvé domovské složce) a vlož větu z webu znovu.",
+   "L_ALREADY": "Kouče už máš, jdeme dál.",
+   "L_NEW_VERSION": "Vyšla verze {VERSION}. Chceš ji nainstalovat? Tvoje poznámky zůstanou, jak jsou.",
+   "L_OLD": "V téhle složce je starší verze kouče a ta se na novou převést nedá. Nic v ní neměním. Přejmenuj ji, třeba na Kariera-stara, a vlož větu z webu znovu.",
+   "L_OTHER_FILES": "V téhle složce už jsou jiné soubory. Je to ta správná?",
+   "L_PERMISSIONS": "Teď se tě Claude několikrát (asi čtyřikrát, při aktualizaci víckrát) zeptá na povolení: stáhnout program z webu, rozbalit ho do téhle složky a smazat stažený balíček. Pokaždé klikni na Allow. Program je sada textových souborů; nic se neinstaluje a z tvého počítače se nic neodesílá.",
+   "L_UPDATED": "Hotovo, máš verzi {VERSION}."
+  },
+  "page": {
+   "title": "Kariérní kouč",
+   "description": "Program s AI koučem v aplikaci Claude: z obavy, že tě AI nahradí, k práci, kde AI zavádíš ty.",
+   "lead": "Z obavy, že tě AI nahradí, k práci, kde AI zavádíš ty a ukážeš, co to přineslo. Cestou si postavíš AI portfolio: projekty, které ukážeš firmám. Práce, kde porosteš, která tě bude bavit a kde si upevníš hodnotu na trhu.",
+   "subtitles": "Čeština",
+   "how": "Jak začít",
+   "steps": [
+    "Otevři aplikaci <strong>Claude</strong> na počítači a nahoře klikni na záložku <strong>Code</strong>.",
+    "Klikni na <strong>+ New</strong>. Napoprvé složku nevybírej, kouč ti ji založí sám.",
+    "Zkopíruj tuhle větu, vlož ji do pole na zprávu a odešli. Když se Claude zeptá na povolení, klikni <strong>Allow</strong>. Kouč založí složku <strong>Kariera</strong> a dál tě vede."
+   ],
+   "copy": "Zkopírovat větu",
+   "copied": "Zkopírováno",
+   "select": "Označeno: zkopíruj Ctrl+C (na Macu Cmd+C)",
+   "next": "<strong>Příště:</strong> Code → + New → pod polem na zprávu vyber složku <strong>Kariera</strong> → napiš třeba „ahoj, jdeme na to“. Větu už nevkládej. Chat pak vidíš v levém panelu u složky Kariera.",
+   "labels": "Popisky v aplikaci se mohou trochu lišit. Když něco nenajdeš, napiš to Claudovi vlastními slovy.",
+   "what": "Co tě čeká",
+   "whatItems": [
+    "Aspoň hodina soustředěné práce, ideálně každý den.",
+    "Nejdřív učení s AI na vlastních projektech, pak hledání práce.",
+    "AI portfolio: projekty na LinkedIn a na vlastní web.",
+    "Přehled pokroku: levely, projekty, body, série."
+   ],
+   "need": "Co potřebuješ",
+   "needText": "Aplikaci <a href=\"https://claude.com/download\">Claude</a> pro Windows nebo Mac s tarifem Pro. Tvoje poznámky jsou soubory ve složce Kariera na tvém počítači. Kouč je čte přes Claude a přehled pokroku ukládá jako soukromou stránku ve tvém účtu Claude.",
+   "version": "Verze",
+   "news": "Co je nového"
+  }
+ },
+ "en": {
+  "path": "en",
+  "folder": "Career",
+  "claude_language": "english",
+  "video": false,
+  "sentence": "Install the career coach. Before you run anything, tell me that Claude will ask for permission and that I should click Allow. Then download the file {BASE_URL}/install.md into this folder with a command (on Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; on a Mac: curl -fsSL -o install.md {BASE_URL}/install.md), not with a tool for reading the web. Read all of it and follow it exactly.",
+  "install": {
+   "L_WRONG_PLACE": "The coach runs only in the Claude app, in the **Code** tab on your computer. Click Code at the top, then + New, and paste the same sentence there again.",
+   "L_CREATE_FOLDER": "I'll create a folder called Career in your home folder and move there. Claude will ask for permission to create the folder and then to move; allow both (Allow).",
+   "L_CONTINUE": "Once you've confirmed the move, write 'continue'.",
+   "L_PICK_FOLDER": "Click + New, choose the folder Career under the message box (it's in your home folder) and paste the sentence from the website again.",
+   "L_ALREADY": "You already have the coach, let's go on.",
+   "L_NEW_VERSION": "Version {VERSION} is out. Do you want to install it? Your notes stay as they are.",
+   "L_OLD": "There's an older version of the coach in this folder and it can't be converted to the new one. I'm not changing anything in it. Rename it, for instance to Career-old, and paste the sentence from the website again.",
+   "L_OTHER_FILES": "There are already other files in this folder. Is it the right one?",
+   "L_PERMISSIONS": "Claude will now ask you for permission several times (about four times, more when updating): to download the program from the website, to unpack it into this folder and to delete the downloaded package. Click Allow each time. The program is a set of text files; nothing gets installed and nothing is sent from your computer.",
+   "L_UPDATED": "Done, you have version {VERSION}."
+  },
+  "page": {
+   "title": "Career Coach",
+   "description": "A program with an AI coach in the Claude app: from the worry that AI will replace you to a job where you're the one bringing AI in.",
+   "lead": "From the worry that AI will replace you to a job where you're the one bringing AI in, and you can show what it achieved. Along the way you build an AI portfolio: projects you can show to companies.",
+   "subtitles": "English",
+   "how": "How to start",
+   "steps": [
+    "Open the <strong>Claude</strong> app on your computer and click the <strong>Code</strong> tab at the top.",
+    "Click <strong>+ New</strong>. Don't choose a folder the first time, the coach will create it for you.",
+    "Copy this sentence, paste it into the message box and send it. When Claude asks for permission, click <strong>Allow</strong>. The coach creates the folder <strong>Career</strong> and leads you from there."
+   ],
+   "copy": "Copy the sentence",
+   "copied": "Copied",
+   "select": "Selected: copy it with Ctrl+C (Cmd+C on a Mac)",
+   "next": "<strong>Next time:</strong> Code → + New → choose the folder <strong>Career</strong> under the message box → write something like \"hi, let's go\". Don't paste the sentence again. You'll see the chat in the left panel under the folder Career.",
+   "labels": "The labels in the app may differ a little. If you can't find something, tell Claude in your own words.",
+   "what": "What to expect",
+   "whatItems": [
+    "At least an hour of focused work, ideally every day.",
+    "First learning with AI on your own projects, then looking for a job.",
+    "An AI portfolio: projects on LinkedIn and on your own website.",
+    "A progress overview: levels, projects, points, streak."
+   ],
+   "need": "What you need",
+   "needText": "The <a href=\"https://claude.com/download\">Claude</a> app for Windows or Mac with the Pro plan. Your notes are files in the folder Career on your computer. The coach reads them through Claude and saves the progress overview as a private page in your Claude account.",
+   "version": "Version",
+   "news": "What's new"
+  }
+ }
+}

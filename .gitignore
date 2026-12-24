@@ -1,7 +1,7 @@
 dist/
-dist-zkouska/
+dist-test/
 .DS_Store
 __pycache__/
 settings.local.json
-# zkušební osobní soubory do programu nepatří
-/zdroj/moje/
+# trial personal files do not belong to the program
+/coach/my/

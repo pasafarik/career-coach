@@ -1,0 +1,237 @@
+
+</script>
+<script>
+/* Calculates points and the streak and draws the overview. The coach never calculates points, this code does. */
+const RULES = {
+  depth: { talk: 5, output: 10, build: 20, system: 30 }, // points per day by the deepest work
+  hourMultiplier: 2,       // more than an hour of focused work with an output
+  milestones: [7, 30, 66], // days of the streak that bring a bonus
+  milestoneBonus: 50,
+  penalty: 20,             // two days missed in a row: -20 and the streak starts from zero (once per gap)
+  jump: 100,               // a level with evidence, the first interview, an offer
+};
+
+const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const toDate = (t) => { const [y, m, d] = t.split("-").map(Number); return new Date(y, m - 1, d); };
+
+function pointsByDay(data) {
+  const days = {};
+  for (const r of data.records || []) {
+    let p = RULES.depth[r.depth] || 0;
+    if (r.hour && r.depth !== "talk") p *= RULES.hourMultiplier;
+    days[r.date] = Math.max(days[r.date] || 0, p);
+  }
+  return days;
+}
+
+function compute(data, todayIso) {
+  const days = pointsByDay(data);
+  let total = (data.jumps || []).filter((j) => j.date <= todayIso).length * RULES.jump;
+  const dates = Object.keys(days).sort();
+  if (!dates.length) return { total, streak: 0, longest: 0, penalties: 0, days };
+  let streak = 0, longest = 0, missed = 0, penalties = 0;
+  for (let d = toDate(dates[0]); iso(d) <= todayIso; d.setDate(d.getDate() + 1)) {
+    const p = days[iso(d)] || 0;
+    if (p > 0) {
+      total += p; streak += 1; missed = 0;
+      if (RULES.milestones.includes(streak)) total += RULES.milestoneBonus;
+      longest = Math.max(longest, streak);
+    } else if (iso(d) < todayIso) { // today isn't over yet
+      missed += 1;
+      if (missed === 2) { total -= RULES.penalty; streak = 0; penalties += 1; }
+    }
+  }
+  return { total: Math.max(total, 0), streak, longest, penalties, days };
+}
+
+/* Texts. A new language = a new block here (same keys), or "texts" in my/data.js with the keys to replace. */
+const TEXTS = {
+  en: {
+    locale: "en-GB", title: "Your overview", day: "Day", goal: "Your goal, in your words", noGoal: "We'll add the goal in the first session.",
+    portfolioProjects: "projects in the portfolio", conversations: "conversations with people from companies", applications: "applications running", interviews: "interviews", provenLevel: "proven level", programDay: "day of the program",
+    noProjects: "No project yet. Every project of yours with AI will appear here, even an unfinished one.", noName: "no name", level: "level", aimsAt: "aims at",
+    workWithAi: "Working with AI: level {n} of 12", workWithAiNone: "Working with AI: we'll find your level together",
+    legend: "Full dot = proven · outline = almost there, evidence missing · dim = in progress",
+    evaluationSoon: "You've done {t} of work since the last look back: next time we'll see what you've learned and what level you're at.", evaluationLater: "Work since the last look back: {t}. The next one comes after about 10 hours or after a larger project.",
+    dimensions: "How you work with AI (0–3)", unknown: "don't know yet", points: "points", streak: "streak", longest: "longest streak", activity: "Activity", pointsPlus: "30+ points",
+    beforeStart: "before the start", notYet: "not yet", days: (n) => n + (n === 1 ? " day" : " days"), dayPoints: (n) => n + (n === 1 ? " point" : " points"),
+    dayMonth: (d) => d.getDate() + "/" + (d.getMonth() + 1), weekdays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    levels: ["Asker", "Thinking Partner", "Delegator", "Context Owner", "Tool Operator", "Builder", "Automator", "Agent Architect", "Knowledge System", "Test-Driven System", "Self-Improving System", "Agent Organization"],
+    levelStatus: { proven: "proven", candidate: "almost there", in_progress: "in progress" }, projectStatus: { in_progress: "in progress", done: "done", published: "published", paused: "paused" },
+    dimensionNames: { judgment: "Judgment", safety: "Safety", autonomy: "How much to hand over", breadth: "Breadth", measurement: "Measurement", sharing: "Sharing", without_ai: "I can do it without AI too", cost: "Cost", taste: "Taste", trajectory: "Growth" },
+    errorTitle: "Part of the overview couldn't be calculated", errorLoad: "The overview couldn't be loaded",
+    errorText: "The coach made a mistake when writing your data. You don't have to fix anything: click the button and paste the message to the coach in the chat. The rest of the overview is right.",
+    errorLoadText: "The coach made a mistake when writing your data, that's why the overview isn't shown. You don't have to fix anything: click the button and paste the message to the coach in the chat. Your data isn't lost.",
+    errorButton: "Copy the message for the coach", errorCopied: "Copied, paste it to the coach", errorSelect: "The text is selected: copy it with Ctrl+C (Mac Cmd+C)", errorFor: "For the coach: ", errorMessage: "Fix the overview data. ",
+  },
+  cs: {
+    locale: "cs-CZ", title: "Tvůj přehled", day: "Den", goal: "Cíl tvými slovy", noGoal: "Cíl doplníme v prvním sezení.",
+    portfolioProjects: "projekty v portfoliu", conversations: "rozhovory s lidmi z firem", applications: "přihlášky v běhu", interviews: "pohovory", provenLevel: "prokázaný level", programDay: "den programu",
+    noProjects: "Zatím žádný projekt. Každý tvůj projekt s AI sem přibude, i rozpracovaný.", noName: "bez názvu", level: "level", aimsAt: "míří na",
+    workWithAi: "Práce s AI: level {n} z 12", workWithAiNone: "Práce s AI: level zjistíme spolu",
+    legend: "Plná tečka = prokázáno · obrys = skoro, chybí důkaz · tlumená = rozpracováno",
+    evaluationSoon: "Od posledního ohlédnutí máš za sebou {t} práce: příště se podíváme, co ses naučila a na jakém jsi levelu.", evaluationLater: "Práce od posledního ohlédnutí: {t}. Další přijde asi po 10 hodinách nebo po větším projektu.",
+    dimensions: "Jak pracuješ s AI (0–3)", unknown: "zatím nevím", points: "body", streak: "série", longest: "nejdelší série", activity: "Aktivita", pointsPlus: "30+ bodů",
+    beforeStart: "před začátkem", notYet: "ještě nebyl", days: (n) => n + (n === 1 ? " den" : n >= 2 && n <= 4 ? " dny" : " dní"), dayPoints: (n) => n + " bodů",
+    dayMonth: (d) => d.getDate() + ". " + (d.getMonth() + 1) + ".", weekdays: ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"],
+    levels: ["Tazatel", "Parťák na přemýšlení", "Delegující", "Vlastník kontextu", "Operátor nástrojů", "Stavitel", "Automatizátor", "Architekt agentů", "Znalostní systém", "Systém řízený testy", "Systém, který se zlepšuje sám", "Organizace agentů"],
+    levelStatus: { proven: "prokázáno", candidate: "skoro, chybí důkaz", in_progress: "rozpracováno" }, projectStatus: { in_progress: "rozpracovaný", done: "hotový", published: "zveřejněný", paused: "odložený" },
+    dimensionNames: { judgment: "Úsudek", safety: "Bezpečnost", autonomy: "Kolik práce AI svěřit", breadth: "Šíře", measurement: "Měření", sharing: "Sdílení", without_ai: "Umím i bez AI", cost: "Náklady", taste: "Vkus", trajectory: "Růst" },
+    errorTitle: "Část přehledu se nepovedla spočítat", errorLoad: "Přehled se nepovedlo načíst",
+    errorText: "Kouč udělal chybu při zápisu do tvých dat. Ty nic opravovat nemusíš: klikni na tlačítko a zprávu vlož kouči do chatu. Zbytek přehledu platí.",
+    errorLoadText: "Kouč udělal chybu při zápisu do tvých dat, proto se přehled nezobrazil. Ty nic opravovat nemusíš: klikni na tlačítko a zprávu vlož kouči do chatu. Tvoje data nejsou ztracená.",
+    errorButton: "Zkopírovat zprávu pro kouče", errorCopied: "Zkopírováno, vlož kouči", errorSelect: "Text je označený: zkopíruj Ctrl+C (Mac Cmd+C)", errorFor: "Pro kouče: ", errorMessage: "Oprav data přehledu. ",
+  },
+};
+
+if (typeof module !== "undefined") module.exports = { compute, pointsByDay, RULES, TEXTS };
+
+/* A mistake in the data: understandable for the user, technical details only for the coach in the message to copy. */
+function errorCard(t, title, text, details) {
+  const message = t.errorMessage + "FIX-DATA: " + details.join(" ");
+  const c = document.createElement("section"); c.className = "card error";
+  c.innerHTML = '<h2></h2><p class="goal"></p><button type="button" class="button"></button><p class="small"></p>';
+  c.querySelector("h2").textContent = title;
+  c.querySelector("p.goal").textContent = text;
+  c.querySelector("button").textContent = t.errorButton;
+  c.querySelector("p.small").textContent = t.errorFor + "FIX-DATA: " + details.join(" ");
+  c.querySelector("button").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(message); e.target.textContent = t.errorCopied; }
+    catch (err) {
+      const r = document.createRange(); r.selectNodeContents(c.querySelector("p.small"));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      e.target.textContent = t.errorSelect;
+    }
+  });
+  return c;
+}
+
+if (typeof document !== "undefined" && typeof DATA === "undefined") {
+  const t = TEXTS[(navigator.language || "en").slice(0, 2)] || TEXTS.en;
+  document.title = t.title;
+  document.getElementById("overview").append(errorCard(t, t.errorLoad, t.errorLoadText,
+    ["my/data.js can't be read as JavaScript (a straight quote in a text, a missing comma or a damaged marker)."]));
+} else if (typeof document !== "undefined") {
+  const lang = TEXTS[DATA.lang] ? DATA.lang : "en";
+  const t = Object.assign({}, TEXTS[lang], DATA.texts || {});
+  document.documentElement.lang = DATA.lang || "en"; document.title = t.title;
+  const COLORS = ["#2c2c2e", "#0f3d6e", "#1a63b0", "#3d8bf0", "#8cc2ff"];
+  const TO_EVALUATION = 600; // minutes of work between evaluations (10 hours)
+  const time = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? h + " h" + (r ? " " + r + " min" : "") : r + " min"; };
+
+  const el = (tag, cls, content) => { const e = document.createElement(tag); if (cls) e.className = cls; if (content !== undefined) e.textContent = content; return e; };
+  const intensity = (p) => (p >= 30 ? 4 : p >= 20 ? 3 : p >= 10 ? 2 : p >= 5 ? 1 : 0);
+  const card = (title) => { const c = el("section", "card"); c.append(el("h2", "", title)); return c; };
+  const numbers = (items) => { const c = el("section", "numbers"); items.forEach(([name, value]) => { const d = el("div"); d.append(el("b", "", String(value)), el("span", "", name)); c.append(d); }); return c; };
+
+  const now = new Date(); const TODAY = iso(now);
+  const startedIso = DATA.started || TODAY;
+  const result = compute(DATA, TODAY);
+  const root = document.getElementById("overview");
+  const day = Math.round((toDate(TODAY) - toDate(startedIso)) / 86400000) + 1;
+
+  const head = el("header");
+  head.append(el("h1", "", t.title));
+  head.append(el("p", "grey", t.day + " " + day + " · " + now.toLocaleDateString(t.locale, { weekday: "long", day: "numeric", month: "numeric", year: "numeric" })));
+  root.append(head);
+
+  const columns = el("div", "columns");
+  const left = el("div", "left");
+  const right = el("section", "card right");
+  columns.append(left, right);
+  root.append(columns);
+
+  const cGoal = card(t.goal);
+  cGoal.append(el("p", "goal", DATA.goal || t.noGoal));
+  left.append(cGoal);
+
+  const projects = DATA.projects || [];
+  const career = DATA.career || {};
+  const levels = DATA.levels || {};
+  const proven = Object.keys(levels).filter((n) => levels[n].status === "proven").map(Number);
+  const highest = proven.length ? Math.max(...proven) : 0;
+  const finished = projects.filter((p) => p.status === "done" || p.status === "published").length;
+  // phase 1 (empty phase2_from): no career zeros, instead the level and the day of the program
+  left.append(numbers(DATA.phase2_from
+    ? [[t.portfolioProjects, finished], [t.conversations, career.conversations || 0], [t.applications, career.applications || 0], [t.interviews, career.interviews || 0]]
+    : [[t.portfolioProjects, finished], [t.provenLevel, highest || "–"], [t.programDay, day]]));
+
+  const cPort = card("AI portfolio");
+  if (!projects.length) cPort.append(el("p", "small", t.noProjects));
+  projects.forEach((p) => {
+    const r = el("div", "project");
+    const status = t.projectStatus[p.status] || p.status;
+    const text = (p.level ? t.level + " " + p.level + (p.ceiling > p.level && p.status === "in_progress" ? " (" + t.aimsAt + " " + p.ceiling + ")" : "") + " · " : "") + status + (p.where ? ": " + p.where : "");
+    r.append(el("span", "", p.name || t.noName), el("span", p.status === "published" ? "published" : "", text));
+    cPort.append(r);
+  });
+  left.append(cPort);
+
+  const cLevel = card(highest ? t.workWithAi.replace("{n}", highest) : t.workWithAiNone);
+  const list = el("div", "levels");
+  for (let n = 1; n <= 12; n++) {
+    const status = (levels[n] || {}).status;
+    const d = el("div", status || "");
+    d.title = "Level " + n + " · " + t.levels[n - 1] + (status ? " · " + (t.levelStatus[status] || status) : "");
+    d.append(el("b", "", String(n)), el("i"), el("span", "", t.levels[n - 1]));
+    list.append(d);
+  }
+  cLevel.append(list);
+  cLevel.append(el("p", "small", t.legend));
+  const minutes = Number(DATA.minutes) || 0;
+  cLevel.append(el("p", "small", (minutes >= TO_EVALUATION ? t.evaluationSoon : t.evaluationLater).replace("{t}", time(minutes))));
+  left.append(cLevel);
+
+  const dim = DATA.dimensions || {};
+  if (Object.keys(dim).some((d) => dim[d] !== null && dim[d] !== undefined)) {
+    const cDim = card(t.dimensions);
+    Object.keys(dim).forEach((d) => {
+      const r = el("div", "row");
+      r.append(el("span", "", t.dimensionNames[d] || d), el("span", "", dim[d] === null || dim[d] === undefined ? t.unknown : String(dim[d]) + " / 3"));
+      cDim.append(r);
+    });
+    left.append(cDim);
+  }
+
+  left.append(numbers([[t.points, result.total], [t.streak, t.days(result.streak)], [t.longest, t.days(result.longest)]]));
+
+  const hl = el("div", "cardhead");
+  hl.append(el("h2", "", t.activity));
+  const leg = el("div", "legend");
+  leg.append(el("span", "", "0"));
+  COLORS.forEach((c) => { const i = el("i"); i.style.background = c; leg.append(i); });
+  leg.append(el("span", "", t.pointsPlus));
+  hl.append(leg);
+  right.append(hl);
+  const wd = el("div", "weekdays");
+  t.weekdays.forEach((d) => wd.append(el("span", "", d)));
+  right.append(wd);
+  const start = toDate(startedIso);
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  let month = "";
+  for (let mo = new Date(start); iso(mo) <= TODAY; mo.setDate(mo.getDate() + 7)) {
+    const name = mo.toLocaleDateString(t.locale, { month: "long", year: "numeric" });
+    if (name !== month) { month = name; right.append(el("h3", "", name.charAt(0).toUpperCase() + name.slice(1))); }
+    const week = el("div", "week");
+    week.append(el("span", "", t.dayMonth(mo)));
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(mo); d.setDate(mo.getDate() + i);
+      const dot = el("span", "day");
+      if (iso(d) > TODAY || iso(d) < startedIso) { dot.classList.add("future"); dot.title = iso(d) < startedIso ? t.beforeStart : t.notYet; }
+      else { const p = result.days[iso(d)] || 0; dot.style.background = COLORS[intensity(p)]; dot.title = t.weekdays[i] + " " + t.dayMonth(d) + " · " + t.dayPoints(p); }
+      if (iso(d) === TODAY) dot.classList.add("today");
+      week.append(dot);
+    }
+    right.append(week);
+  }
+
+  const errors = (DATA.records || []).filter((r) => !(r.depth in RULES.depth))
+    .map((r) => "record " + r.date + ": unknown depth '" + r.depth + "' (the day doesn't count).");
+  Object.keys(levels).forEach((n) => { if (!(levels[n].status in t.levelStatus)) errors.push("level " + n + ": unknown status '" + levels[n].status + "'."); });
+  projects.forEach((p) => { if (!(p.status in t.projectStatus)) errors.push("project '" + p.name + "': unknown status '" + p.status + "'."); });
+  projects.forEach((p, i) => { if (projects.findIndex((q) => q.name === p.name) !== i) errors.push("project '" + p.name + "' is in the data twice."); });
+  if (errors.length) root.insertBefore(errorCard(t, t.errorTitle, t.errorText, errors), columns);
+}
+</script>
+</body>
+</html>

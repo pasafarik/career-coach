@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Zkontroluje a zabalí kariérního kouče.
+"""Checks and packages the career coach.
 
-Použití: python3 build.py --jen-kontrola   jen kontroly (stačí před návrhem změny; potřebuje Python 3 a Node.js)
-         python3 build.py --bez-videa      kontroly + balíček na zkoušku do dist-zkouska/ (na web nepatří)
-         python3 build.py                  kontroly + celý web do dist/ (jen správce: potřebuje úvodní video a ffmpeg)
+Usage: python3 build.py --check          checks only (enough before proposing a change; needs Python 3 and Node.js)
+       python3 build.py --no-video       checks + packages to try out in dist-test/ (not for the website)
+       python3 build.py                  checks + the whole website in dist/ (maintainer only: needs the video and ffmpeg)
 
-Kontroly (všechny musí projít, jinak se nebalí):
-  1. žádné osobní údaje: seznam slov má jen správce, bez něj se kontrola přeskočí s upozorněním
-  2. žádná dramatická hesla mimo řádky, které je zakazují
-  3. CLAUDE.md pod 200 řádků, každý SKILL.md pod 500 řádků, frontmatter name + description
-  4. odkazy [text](soubor) ve skillech vedou na existující soubory; cesty program/… a .claude/… existují
-  5. JSON soubory jsou platné
-  6. výpočet bodů a série v přehledu projde testy (node testy/test_prehled.js)
-  7. šablony přehledu a dat existují a mají značky
-  8. verze v build-config.json = program/VERZE a má záznam v ZMENY.md
-  9. žádné odkazy na soubory, které v programu nejsou
+Checks (all must pass, otherwise nothing is packaged):
+  1. no personal data: only the maintainer has the list of names, without it the check is skipped with a warning
+  2. no dramatic slogans in Czech texts
+  3. CLAUDE.md under 200 lines, every SKILL.md under 500, frontmatter with name + description
+  4. links [text](file) and paths in `code` lead to files that exist
+  5. markers used in the instructions are in the templates; no marker or `code` broken across lines
+  6. instructions are in English: Czech letters only in languages/, countries/ and templates/cs/
+  7. languages: every file in languages/<code>/ has its English twin and uses its headings; every language of the website has templates
+  8. valid JSON, tests of the overview (node tests/test_overview.js)
+  9. the version in build-config.json = coach/program/VERSION and has an entry in CHANGELOG.md
 """
 import argparse
 import html
@@ -27,301 +27,298 @@ import unicodedata
 import zipfile
 from pathlib import Path
 
-KOREN = Path(__file__).resolve().parent
-ZDROJ = KOREN / "zdroj"
-DIST = KOREN / "dist"
-CFG = json.loads((KOREN / "build-config.json").read_text(encoding="utf-8"))
-SLOVA = KOREN.parent / "skill" / "build-zakazane.txt"  # mimo projekt, má ho jen správce
-UVOD = KOREN.parent / "uvod"  # úvodní video, taky mimo projekt
-VERZE = CFG["verze"]
-TEXTOVE = {".md", ".py", ".json", ".html", ".txt", ".ics", ".js", ""}
-DRAMA = ["tvrdá práce", "žádná omáčka", "tvrdé požadavky", "čas vypršel", "volba je na tobě",
-         "nebudu tě chválit", "odmakat"]
+ROOT = Path(__file__).resolve().parent
+COACH = ROOT / "coach"
+TEMPLATES = COACH / "program/templates"
+DIST = ROOT / "dist"
+CFG = json.loads((ROOT / "build-config.json").read_text(encoding="utf-8"))
+TEXTS = json.loads((ROOT / "web/texts.json").read_text(encoding="utf-8"))
+VERSION = CFG["version"]
+BASE = CFG["web_url"].rstrip("/")
+PRIVATE_WORDS = ROOT.parent / "skill" / "build-zakazane.txt"  # outside the project, only the maintainer has it
+VIDEO = ROOT.parent / "uvod"  # the introductory video, outside the project too
+TEXT_FILES = {".md", ".py", ".json", ".html", ".txt", ".ics", ".js", ".yml", ""}
+DRAMA = ["tvrdá práce", "žádná omáčka", "tvrdé požadavky", "čas vypršel", "volba je na tobě", "nebudu tě chválit", "odmakat"]
+PERSONAL = re.compile(r"[\w.+-]+@(?!example\.)[\w-]+\.[a-z]{2,}|(?<!\d)(?:\+420 ?)?[1-9]\d{2} \d{3} \d{3}(?! ?\d)", re.I)  # e-mail, phone
+CZECH = re.compile(r"[ěščřžůďťňĚŠČŘŽŮĎŤŇ]")
+MARKER = re.compile(r"<!-- ?([A-Z]+-[A-Z-]+) ?-->")
+RUNTIME = ("my/overview.html", "my/reminder.ics", "my/mapping/", "my/market/", "my/portfolio/", "my/website/", "my/projects/", "my/evidence/", "my/my-", "my/cv/",
+           "my/online-presence.md", "my/linkedin.md", "my/interview.md", "my/jobs/")  # created only at the user's (Write to a new file); beginnings of paths
 
-chyby, varovani = [], []
+errors, warnings = [], []
 
 
-def soubory():
-    for p in sorted(ZDROJ.rglob("*")):
+def files():
+    for p in sorted(COACH.rglob("*")):
         if p.is_file() and p.name != ".DS_Store" and "__pycache__" not in p.parts:
             yield p
 
 
 def rel(p):
-    return p.relative_to(ZDROJ).as_posix() if ZDROJ in p.parents else p.relative_to(KOREN).as_posix()
+    return p.relative_to(COACH if COACH in p.parents else ROOT).as_posix()
 
 
 def text(p):
-    return p.read_text(encoding="utf-8") if p.suffix in TEXTOVE else ""
+    return p.read_text(encoding="utf-8") if p.suffix in TEXT_FILES else ""
 
 
 def nfc(t):
     return unicodedata.normalize("NFC", t)
 
 
-def zakazana_slova():
-    """Řádek = slovo kdekoli v textu; řádek začínající „re:“ = regulární výraz."""
-    if not SLOVA.exists():
+def private_words():
+    """A line = a word anywhere in the text; a line starting with "re:" = a regular expression."""
+    if not PRIVATE_WORDS.exists():
         return []
-    radky = [nfc(r.strip()) for r in SLOVA.read_text(encoding="utf-8").splitlines() if r.strip() and not r.startswith("#")]
-    return [re.compile(r[3:].strip() if r.startswith("re:") else re.escape(r), re.I) for r in radky]
+    lines = [nfc(r.strip()) for r in PRIVATE_WORDS.read_text(encoding="utf-8").splitlines() if r.strip() and not r.startswith("#")]
+    return [re.compile(r[3:].strip() if r.startswith("re:") else re.escape(r), re.I) for r in lines]
 
 
-OSOBNI = re.compile(r"[\w.+-]+@(?!example\.)[\w-]+\.[a-z]{2,}|(?<!\d)(?:\+420 ?)?[1-9]\d{2} \d{3} \d{3}(?! ?\d)", re.I)  # e-mail, telefon
+def check_words():
+    words = private_words()
+    if not words:
+        warnings.append("the list of private words isn't here, the maintainer runs this check before a release")
+    for p in [*files(), *(ROOT / "web").iterdir()]:
+        lines = text(p).splitlines()
+        for i, line in enumerate(lines, 1):
+            for m in filter(None, (w.search(nfc(line)) for w in words)):
+                errors.append(f"private word '{m[0]}': {rel(p)}:{i}")
+            if PERSONAL.search(line):
+                errors.append(f"looks like an e-mail or a phone number: {rel(p)}:{i}")
+            around = " ".join(lines[max(0, i - 3):i]).lower()
+            for d in DRAMA:
+                if d in line.lower() and not re.search(r"zakáz|žádná hesla|bez hesel|nepoužív|no slogans|without slogans", around):
+                    errors.append(f"dramatic slogan '{d}': {rel(p)}:{i}")
 
 
-def kontrola_slov():
-    zakazana = zakazana_slova()
-    if not zakazana:
-        varovani.append("seznam osobních slov tu není, tuhle kontrolu udělá správce před vydáním")
-    for p in list(soubory()) + [KOREN / "instalace.sablona.md", KOREN / "web.sablona.html"]:
-        radky = text(p).splitlines()
-        for i, radek in enumerate(radky, 1):
-            nizky = radek.lower()
-            okoli = " ".join(radky[max(0, i - 3):i]).lower()  # výčet zakázaných hesel může pokračovat na dalším řádku
-            for m in filter(None, (z.search(nfc(radek)) for z in zakazana)):
-                chyby.append(f"zakázané slovo „{m[0]}“: {rel(p)}:{i}")
-            if OSOBNI.search(radek):
-                chyby.append(f"vypadá to jako e-mail nebo telefon: {rel(p)}:{i}")
-            for heslo in DRAMA:
-                if heslo in nizky and not re.search(r"zakáz|žádná hesla|bez hesel|nepoužív", okoli):
-                    chyby.append(f"dramatické heslo „{heslo}“: {rel(p)}:{i}")
-
-
-# Odkazy na pracovní podklady, které v programu nejsou (kouč ani čtenář by je nenašel)
-INTERNI = re.compile(r"research/(?!\?)|research_notes|reports/|zadani/|(?<![\w/-])(levels|plan|bodovani|pozadavky|STAV|ARCHITEKTURA)\.md"
-                     r"|skill/ARCHITEKTURA|## Pokrytí|stavb[ye] programu|/Users/|C:\\Users")
-VEREJNE = re.compile(r"moje/plan\.md|https?://\S+|[\w.-]+\.(com|org|cz|edu)/\S+")
-
-
-def kontrola_internich():
-    for p in list(soubory()) + [KOREN / "instalace.sablona.md", KOREN / "web.sablona.html", *(KOREN / "web").iterdir()]:
-        for i, radek in enumerate(text(p).splitlines(), 1):
-            m = INTERNI.search(VEREJNE.sub("", radek))
-            if m:
-                chyby.append(f"odkaz na soubor, který v programu není: „{m[0]}“: {rel(p)}:{i}")
-
-
-def kontrola_dist():
-    """Co jde na web: jen vyjmenované soubory a v žádném textu zakázané slovo. Cokoli navíc = stop."""
-    smi = {"index.html", "instalace.md", "veta.txt", "ZMENY.md", "verze.json", "kouc.zip", f"kouc-{VERZE}.zip", "uvod.mp4", "uvod.cs.vtt",
-           "uvod.jpg", "_headers", "_worker.js", "_routes.json"}
-    navic = [str(p.relative_to(DIST)) for p in DIST.rglob("*") if p.is_file() and str(p.relative_to(DIST)) not in smi and p.name != ".DS_Store"]
-    if navic:
-        sys.exit(f"CHYBA: v dist je něco navíc, na web to nesmí: {navic}")
-    slova = zakazana_slova()
-    for p in DIST.iterdir():
-        if p.suffix in {".zip", ".mp4", ".jpg"} or p.name == ".DS_Store":
-            continue
-        t = nfc(p.read_text(encoding="utf-8"))
-        for w in slova:
-            if w.search(t):
-                sys.exit(f"CHYBA: zakázané slovo „{w.search(t)[0]}“ v dist/{p.name}")
-
-
-def kontrola_delky():
-    n = len((ZDROJ / "CLAUDE.md").read_text(encoding="utf-8").splitlines())
+def check_lengths():
+    n = len(text(COACH / "CLAUDE.md").splitlines())
     if n >= 200:
-        chyby.append(f"CLAUDE.md má {n} řádků (limit 200)")
-    skilly = sorted((ZDROJ / ".claude/skills").glob("*/SKILL.md"))
-    if len(skilly) < 4:
-        chyby.append(f"skillů je {len(skilly)}, čekám 4 (zacatek, kariera, ai-cesta, vysvetli)")
-    for s in skilly:
-        t = s.read_text(encoding="utf-8")
+        errors.append(f"CLAUDE.md has {n} lines (limit 200)")
+    skills = sorted((COACH / ".claude/skills").glob("*/SKILL.md"))
+    if {s.parent.name for s in skills} != {"start", "career", "ai-path", "explain"}:
+        errors.append(f"skills: {[s.parent.name for s in skills]}, expected start, career, ai-path, explain")
+    for s in skills:
+        t = text(s)
         if len(t.splitlines()) >= 500:
-            chyby.append(f"{rel(s)} má {len(t.splitlines())} řádků (limit 500)")
+            errors.append(f"{rel(s)} has {len(t.splitlines())} lines (limit 500)")
         m = re.match(r"---\n(.*?)\n---\n", t, re.S)
-        if not m or "name:" not in m.group(1) or "description:" not in m.group(1):
-            chyby.append(f"{rel(s)}: chybí frontmatter name + description")
-    for a in sorted((ZDROJ / ".claude/agents").glob("*.md")):
-        t = a.read_text(encoding="utf-8")
-        if not t.startswith("---\n") or "description:" not in t.split("---")[1]:
-            chyby.append(f"{rel(a)}: chybí frontmatter")
+        if not m or f"name: {s.parent.name}\n" not in m[1] + "\n" or "description:" not in m[1]:
+            errors.append(f"{rel(s)}: frontmatter needs name: {s.parent.name} and description")
+        elif len(re.search(r"description: (.*)", m[1])[1]) > 1024:
+            errors.append(f"{rel(s)}: description is over 1024 characters")
+    for a in sorted((COACH / ".claude/agents").glob("*.md")):
+        if not re.match(rf"---\nname: {a.stem}\ndescription: ", text(a)):
+            errors.append(f"{rel(a)}: frontmatter needs name: {a.stem} and description")
 
 
-def kontrola_odkazu():
-    for p in soubory():
+def check_links():
+    for p in files():
         if p.suffix != ".md":
             continue
         t = text(p)
-        for cil in re.findall(r"\]\(([^)#\s]+)[^)]*\)", t):
-            if cil.startswith(("http://", "https://", "mailto:")):
+        for target in re.findall(r"\]\(([^)#\s]+)[^)]*\)", t):
+            if not target.startswith(("http://", "https://", "mailto:")) and not (p.parent / target).exists():
+                errors.append(f"link leads nowhere: {rel(p)} → {target}")
+        for path in re.findall(r"`((?:program|\.claude|languages|countries)/[^`\s*…]+)`", t):
+            path = path.replace("<lang>", "en").rstrip("/.,;:")
+            if "<" not in path and not (COACH / path).exists() and not path.startswith(("program/new-", ".claude/settings.local.json", ".claude/skills/my-")):
+                errors.append(f"path doesn't exist: {rel(p)} → {path}")
+
+
+def check_markers():
+    """Every marker mentioned in the instructions is in a template or in a pattern of a file that a skill creates (alone on a line); every my/ file has a template."""
+    for lang in templates():
+        all_text = "\n".join(text(s) for s in (TEMPLATES / lang).rglob("*") if s.is_file())
+        all_text += "\n" + "\n".join(r.strip() for s in files() if s.suffix == ".md" for r in text(s).splitlines() if MARKER.fullmatch(r.strip()))
+        for p in files():
+            if p.suffix != ".md" or "templates" in p.parts:
                 continue
-            if not (p.parent / cil).exists():
-                chyby.append(f"odkaz nevede nikam: {rel(p)} → {cil}")
-        for cesta in re.findall(r"`((?:program|\.claude)/[^`\s*…]+)`", t):
-            cesta = cesta.split(" ")[0].rstrip("/.,;:")
-            if "<" in cesta or "N" == cesta[-1:]:
+            t = text(p)
+            errors.extend(f"marker {z} isn't in templates/{lang}: {rel(p)}" for z in set(MARKER.findall(t)) if f"<!-- {z} -->" not in all_text)
+            errors.extend(f"marker /*{z}*/ isn't in templates/{lang}: {rel(p)}" for z in set(re.findall(r"/\*([A-Z-]+)\*/", t)) if f"/*{z}*/" not in all_text)
+            for path in set(re.findall(r"`(my/[^`\s*<…]+)`", t)):
+                path = path.rstrip(".,;:")
+                if not path.startswith(RUNTIME) and "YYYY" not in path and path != "my/" and not (TEMPLATES / lang / path).exists():
+                    errors.append(f"{path} has no template in templates/{lang}: {rel(p)}")
+    for p in files():
+        if p.suffix == ".md":
+            for i, line in enumerate(text(p).splitlines(), 1):
+                if line.count("<!--") != line.count("-->"):
+                    errors.append(f"broken marker: {rel(p)}:{i}")
+                if line.replace("```", "").count("`") % 2:
+                    errors.append(f"`code` broken across lines: {rel(p)}:{i}")
+
+
+def templates():
+    return sorted(d.name for d in TEMPLATES.iterdir() if d.is_dir())
+
+
+def check_languages():
+    for p in files():
+        r = rel(p)
+        if p.suffix == ".md" and not r.startswith(("languages/", "countries/", "program/templates/")):
+            errors.extend(f"Czech letters in the English instructions: {r}:{i}" for i, line in enumerate(text(p).splitlines(), 1) if CZECH.search(line))
+        if r.startswith("languages/") and r.count("/") > 1:
+            _, lang, rest = r.split("/", 2)
+            twin = COACH / ".claude/skills" / rest
+            if not twin.exists():
+                errors.append(f"{r}: there is no .claude/skills/{rest}")
                 continue
-            if not (ZDROJ / cesta).exists():
-                chyby.append(f"cesta neexistuje: {rel(p)} → {cesta}")
+            head = lambda t, n: {h.strip() for h in re.findall(rf"(?m)^#{{{n},}}\s+(.+)$", t)}
+            missing = head(text(p), 2) - head(text(twin), 1)
+            errors.extend(f"{r}: the English file has no heading '{h}'" for h in sorted(missing))
+    for lang in TEXTS:
+        if lang not in templates() or not (COACH / f"languages/{lang}.md").exists():
+            errors.append(f"language {lang}: templates/{lang}/ or languages/{lang}.md is missing")
+        for k in ("install", "page"):
+            if set(TEXTS[lang][k]) != set(TEXTS["en"][k]):
+                errors.append(f"web/texts.json: {lang}.{k} has other keys than en")
 
 
-ZA_BEHU = ("moje/prehled.html", "moje/pripominka.ics", "moje/zmapovani/", "moje/trh/", "moje/portfolio/", "moje/web/",
-           "moje/projekt/", "moje/dukazy/", "moje/moje-", "moje/cv/", "moje/internet.md", "moje/linkedin.md",
-           "moje/pohovor.md", "moje/prace/pozice/")  # vzniká až u ní (Write na nový soubor); jen začátky cest
-
-
-def kontrola_znacek():
-    """Každá značka <!-- NOVY-… --> a /*…*/ zmíněná ve skillech je v šablonách; každý moje/ soubor má šablonu."""
-    sablony = ZDROJ / "program/sablony/moje"
-    vse = "\n".join(text(s) for s in sablony.rglob("*") if s.is_file())
-    # značka je definovaná i ve vzoru souboru, který skill zakládá za běhu: stojí sama na řádku
-    vse += "\n" + "\n".join(r.strip() for s in soubory() if s.suffix == ".md"
-                             for r in text(s).splitlines() if re.fullmatch(r"<!-- [A-Z]+-[A-Z-]+ -->", r.strip()))
-    for p in soubory():
-        if p.suffix != ".md" or "sablony" in p.parts:
-            continue
-        t = text(p)
-        for z in set(re.findall(r"<!-- ?([A-Z]+-[A-Z-]+) ?-->", t)):
-            if f"<!-- {z} -->" not in vse:
-                chyby.append(f"značka {z} není v šablonách: {rel(p)}")
-        for z in set(re.findall(r"/\*([A-Z-]+)\*/", t)):
-            if f"/*{z}*/" not in vse:
-                chyby.append(f"značka /*{z}*/ není v šablonách: {rel(p)}")
-        for cesta in set(re.findall(r"`(moje/[^`\s*<…]+)`", t)):
-            cesta = cesta.rstrip(".,;:")
-            if cesta.startswith(ZA_BEHU) or "RRRR" in cesta or "<" in cesta:
-                continue
-            if not (sablony / cesta[len("moje/"):]).exists():
-                chyby.append(f"soubor {cesta} nemá šablonu: {rel(p)}")
-
-
-def kontrola_rozlomeni():
-    """Značka <!-- … --> ani `příkaz` se nesmí zlomit přes dva řádky: kouč ji pak v souboru nenajde."""
-    for p in soubory():
-        if p.suffix != ".md":
-            continue
-        for i, radek in enumerate(text(p).splitlines(), 1):
-            if radek.count("<!--") != radek.count("-->"):
-                chyby.append(f"rozlomená značka: {rel(p)}:{i}")
-            if p.name == "CLAUDE.md" and radek.count("`") % 2:
-                chyby.append(f"rozlomený kód v `…`: {rel(p)}:{i}")
-
-
-def kontrola_json():
-    for p in soubory():
+def check_json_and_tests():
+    for p in [*files(), ROOT / "web/_routes.json"]:
         if p.suffix == ".json":
             try:
                 json.loads(text(p))
             except ValueError as e:
-                chyby.append(f"neplatný JSON {rel(p)}: {e}")
-
-
-def kontrola_testu():
-    test = KOREN / "testy" / "test_prehled.js"
+                errors.append(f"invalid JSON {rel(p)}: {e}")
     if not shutil.which("node"):
-        chyby.append("chybí node (testy přehledu běží v Node.js)")
+        errors.append("node is missing (tests of the overview run in Node.js)")
         return
-    r = subprocess.run(["node", str(test)], capture_output=True, text=True)
-    if r.returncode != 0:
-        chyby.append("testy přehledu selhaly:\n" + r.stdout[-2000:] + r.stderr[-2000:])
+    r = subprocess.run(["node", str(ROOT / "tests/test_overview.js")], capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        errors.append("tests of the overview failed:\n" + r.stdout[-2000:] + r.stderr[-2000:])
 
 
-def kontrola_prehledu():
-    s = ZDROJ / "program/sablony"
-    for soubor, znacky in (("prehled-1.html", ['<main id="prehled">']), ("prehled-2.html", ["function spocitej"]),
-                           ("moje/data.js", ["/*NOVY-ZAZNAM*/", "/*NOVY-SKOK*/", "/*LEVELY*/", "/*NOVY-PROJEKT*/", "const DATA"]),
-                           ("moje/denik.md", ["<!-- NOVY-ZAPIS -->"]),
-                           ("pripominka.ics", ["{ZACATEK}", "{KONEC}", "{TEXT}"])):
-        if not (s / soubor).exists():
-            chyby.append(f"chybí program/sablony/{soubor}")
-            continue
-        for z in znacky:
-            if z not in text(s / soubor):
-                chyby.append(f"program/sablony/{soubor} nemá „{z}“")
+def check_version():
+    v = text(COACH / "program/VERSION").strip()
+    if v != VERSION:
+        errors.append(f"program/VERSION is {v}, build-config.json {VERSION}")
+    if f"## {VERSION}" not in text(COACH / "program/CHANGELOG.md"):
+        errors.append(f"CHANGELOG.md has no entry ## {VERSION}")
 
 
-def kontrola_verze():
-    v = (ZDROJ / "program/VERZE").read_text(encoding="utf-8").strip()
-    if v != VERZE:
-        chyby.append(f"program/VERZE je {v}, build-config.json {VERZE}")
-    if f"## {VERZE}" not in (ZDROJ / "program/ZMENY.md").read_text(encoding="utf-8"):
-        chyby.append(f"ZMENY.md nemá záznam ## {VERZE}")
-    if "ADRESA-WEBU" in CFG["web_url"]:
-        varovani.append("web_url v build-config.json je zatím zástupný (ADRESA-WEBU)")
+def package(lang, out):
+    """One zip per language: the same program, only the language, the address and the setting of the language of answers differ."""
+    c = TEXTS[lang]
+    base = BASE + ("/" + c["path"] if c["path"] else "")
+    settings = json.loads(text(COACH / ".claude/settings.json"))
+    changed = {"program/LANGUAGE": lang + "\n", "program/SOURCE": base + "\n", ".claude/settings.json": json.dumps({"language": c["claude_language"], **settings}, ensure_ascii=False, indent=2) + "\n"}
+    names = sorted({rel(p) for p in files()} | set(changed) | {"program/MANIFEST"})
+    changed["program/MANIFEST"] = "\n".join(names) + "\n"
+    target = out / f"coach-{VERSION}.zip"
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
+        for n in names:
+            z.writestr(n, changed[n].encode("utf-8") if n in changed else (COACH / n).read_bytes())
+    shutil.copyfile(target, out / "coach.zip")
+    print(f"package {lang}: {target.relative_to(ROOT)} ({target.stat().st_size // 1024} KiB, {len(names)} files)")
+    return base
 
 
-def zabal(bez_videa=False):
-    seznam = [rel(p) for p in soubory() if rel(p) != "program/MANIFEST"] + ["program/MANIFEST"]
-    (ZDROJ / "program/MANIFEST").write_text("\n".join(sorted(seznam)) + "\n", encoding="utf-8")
-    DIST.mkdir(exist_ok=True)
-    for stary in DIST.glob("kouc*.zip"):  # na webu jen poslední verze; starou nic nestahuje
-        stary.unlink()
-    zipcesta = DIST / f"kouc-{VERZE}.zip"
-    with zipfile.ZipFile(zipcesta, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in soubory():
-            z.write(p, rel(p))
-    shutil.copyfile(zipcesta, DIST / "kouc.zip")
-    instalace = (KOREN / "instalace.sablona.md").read_text(encoding="utf-8")
-    url = CFG["web_url"].rstrip("/")
-    veta = CFG["veta"].replace("{WEB_URL}", url)
-    instalace = instalace.replace("{VETA}", veta).replace("{VERZE}", VERZE).replace("{WEB_URL}", url)
-    (DIST / "veta.txt").write_text(veta + "\n", encoding="utf-8")
-    (DIST / "instalace.md").write_text(instalace, encoding="utf-8")
-    web = (KOREN / "web.sablona.html").read_text(encoding="utf-8")
-    web = web.replace("{VETA}", html.escape(veta)).replace("{VERZE}", VERZE)
-    (DIST / "index.html").write_text(web, encoding="utf-8")
-    # úvodní video: mp4 bez titulků v obraze + české titulky jako stopa + náhledový snímek
-    uvod = UVOD; v = None if bez_videa else CFG["video"]
-    if v:
-        shutil.copyfile(uvod / f"uvod-{v}.mp4", DIST / "uvod.mp4")
-        shutil.copyfile(uvod / f"uvod-{v}.cs.vtt", DIST / "uvod.cs.vtt")
-        if re.search(r"\bměsíc", (DIST / "uvod.cs.vtt").read_text(encoding="utf-8")):
-            sys.exit("CHYBA: titulky videa uvádějí délku programu (nikdy ji neuvádět)")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2.6", "-i", str(DIST / "uvod.mp4"), "-frames:v", "1",
-                        "-q:v", "3", str(DIST / "uvod.jpg")], check=True)
-        if (DIST / "uvod.mp4").stat().st_size > 25 * 1024 * 1024:
-            sys.exit("CHYBA: uvod.mp4 je větší než 25 MiB (limit Cloudflare na soubor)")
-    # web se nemá indexovat: hlavička pro všechny soubory, robots.txt záměrně žádný (Google: noindex
-    # funguje jen tehdy, když robots.txt stránku neblokuje; Cloudflare Pages čte _headers ze složky webu)
-    (DIST / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n", encoding="utf-8")
-    # video po částech (HTTP Range): bez toho v něm v Chromu nejde přeskakovat (24. 12. 2026)
-    if v:
-        worker = (KOREN / "web/_worker.js").read_text(encoding="utf-8")
-        if worker.count("0/*DELKA_VIDEA*/") != 1:
-            sys.exit("CHYBA: web/_worker.js nemá místo pro délku videa")
-        (DIST / "_worker.js").write_text(worker.replace("0/*DELKA_VIDEA*/", str((DIST / "uvod.mp4").stat().st_size)), encoding="utf-8")
-        shutil.copyfile(KOREN / "web/_routes.json", DIST / "_routes.json")
-    shutil.copyfile(ZDROJ / "program/ZMENY.md", DIST / "ZMENY.md")
-    (DIST / "verze.json").write_text(json.dumps({"verze": VERZE, "zip": zipcesta.name}, ensure_ascii=False) + "\n",
-                                     encoding="utf-8")
-    kontrola_dist()
-    print(f"balíček: {zipcesta} ({zipcesta.stat().st_size // 1024} KiB, {len(seznam)} souborů)")
+def fill(t, values):
+    for k, v in values.items():
+        t = t.replace("{" + k + "}", v)
+    return t
+
+
+def website(lang, out, base, video):
+    c = TEXTS[lang]
+    p = c["page"]
+    sentence = c["sentence"].replace("{BASE_URL}", base)
+    lines = {k: v.replace("{VERSION}", VERSION) for k, v in c["install"].items()}
+    install = fill(text(ROOT / "web/install.template.md"), {**lines, "SENTENCE": sentence, "VERSION": VERSION, "LANG": lang, "FOLDER": c["folder"], "BASE_URL": base})
+    items = lambda x, n: "".join(" " * n + f"<li>{i}</li>\n" for i in x)
+    others = "".join(f' · <a href="/{TEXTS[o]["path"]}{"/" if TEXTS[o]["path"] else ""}">{TEXTS[o]["page"]["subtitles"]}</a>' for o in TEXTS if o != lang)
+    film = ('  <div class="wide video">\n    <video controls preload="metadata" poster="uvod.jpg" playsinline>\n      <source src="uvod.mp4" type="video/mp4">\n'
+            f'      <track kind="subtitles" srclang="{lang}" label="{p["subtitles"]}" src="uvod.cs.vtt" default>\n    </video>\n  </div>\n') if video else ""
+    page = fill(text(ROOT / "web/page.template.html"), {
+        "VIDEO": film, "STEPS": items(p["steps"], 8), "WHAT": items(p["whatItems"], 10), "SENTENCE": html.escape(sentence), "OTHER_LANGUAGES": others, "LANG": lang, "VERSION": VERSION,
+        "COPIED_JS": json.dumps(p["copied"], ensure_ascii=False), "SELECT_JS": json.dumps(p["select"], ensure_ascii=False), **{k: v for k, v in p.items() if isinstance(v, str)}})
+    for name, t in (("install.md", install), ("index.html", page)):
+        left = re.findall(r"\{[A-Za-z_]+\}", re.sub(r"(?s)<style>.*?</style>|<script>.*?</script>", "", t))
+        if left:
+            sys.exit(f"ERROR: {lang}/{name} has unfilled places: {left}")
+        (out / name).write_text(t, encoding="utf-8")
+    (out / "sentence.txt").write_text(sentence + "\n", encoding="utf-8")
+    shutil.copyfile(COACH / "program/CHANGELOG.md", out / "CHANGELOG.md")
+    (out / "version.json").write_text(json.dumps({"version": VERSION, "zip": f"coach-{VERSION}.zip"}) + "\n", encoding="utf-8")
+
+
+def add_video():
+    v = CFG["video"]
+    shutil.copyfile(VIDEO / f"uvod-{v}.mp4", DIST / "uvod.mp4")
+    shutil.copyfile(VIDEO / f"uvod-{v}.cs.vtt", DIST / "uvod.cs.vtt")
+    if re.search(r"\bměsíc", text_of(DIST / "uvod.cs.vtt")):
+        sys.exit("ERROR: the subtitles say how long the program takes (never say it)")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2.6", "-i", str(DIST / "uvod.mp4"), "-frames:v", "1", "-q:v", "3", str(DIST / "uvod.jpg")], check=True)
+    if (DIST / "uvod.mp4").stat().st_size > 25 * 1024 * 1024:
+        sys.exit("ERROR: uvod.mp4 is over 25 MiB (Cloudflare limit per file)")
+    # the video in parts (HTTP Range): without it seeking doesn't work in Chrome
+    worker = text(ROOT / "web/_worker.js")
+    if worker.count("0/*VIDEO_LENGTH*/") != 1:
+        sys.exit("ERROR: web/_worker.js has no place for the length of the video")
+    (DIST / "_worker.js").write_text(worker.replace("0/*VIDEO_LENGTH*/", str((DIST / "uvod.mp4").stat().st_size)), encoding="utf-8")
+    shutil.copyfile(ROOT / "web/_routes.json", DIST / "_routes.json")
+
+
+def text_of(p):
+    return p.read_text(encoding="utf-8")
+
+
+def check_dist(video):
+    """What goes on the website: only the listed files and no private word in any text. Anything extra = stop."""
+    per_lang = {"index.html", "install.md", "sentence.txt", "CHANGELOG.md", "version.json", "coach.zip", f"coach-{VERSION}.zip"}
+    allowed = {"_headers"} | {f"{c['path'] + '/' if c['path'] else ''}{f}" for c in TEXTS.values() for f in per_lang}
+    if video:
+        allowed |= {"uvod.mp4", "uvod.cs.vtt", "uvod.jpg", "_worker.js", "_routes.json"}
+    there = {p.relative_to(DIST).as_posix() for p in DIST.rglob("*") if p.is_file() and p.name != ".DS_Store"}
+    if there != allowed:
+        sys.exit(f"ERROR: dist differs from the list: extra {sorted(there - allowed)}, missing {sorted(allowed - there)}")
+    for p in DIST.rglob("*"):
+        if p.is_file() and p.suffix not in {".zip", ".mp4", ".jpg"} and p.name != ".DS_Store":
+            for w in private_words():
+                if w.search(nfc(text_of(p))):
+                    sys.exit(f"ERROR: private word '{w.search(nfc(text_of(p)))[0]}' in dist/{p.relative_to(DIST)}")
 
 
 def main():
+    global DIST
     sys.stdout.reconfigure(encoding="utf-8")  # Windows
     a = argparse.ArgumentParser()
-    a.add_argument("--jen-kontrola", action="store_true")
-    a.add_argument("--bez-videa", action="store_true")
+    a.add_argument("--check", action="store_true")
+    a.add_argument("--no-video", action="store_true")
     args = a.parse_args()
-    (ZDROJ / "program/ZDROJ").write_text(CFG["web_url"] + "\n", encoding="utf-8")
-    for k in (kontrola_slov, kontrola_internich, kontrola_delky, kontrola_odkazu, kontrola_znacek, kontrola_rozlomeni, kontrola_json, kontrola_testu, kontrola_prehledu,
-              kontrola_verze):
-        k()
-    for v in varovani:
-        print("VAROVÁNÍ: " + v)
-    if chyby:
-        print(f"CHYBY ({len(chyby)}):")
-        for c in chyby:
-            print("  - " + c)
+    for check in (check_words, check_lengths, check_links, check_markers, check_languages, check_json_and_tests, check_version):
+        check()
+    for w in warnings:
+        print("WARNING: " + w)
+    if errors:
+        print(f"ERRORS ({len(errors)}):\n" + "\n".join("  - " + e for e in errors))
         sys.exit(1)
-    print("kontroly: vše prošlo")
-    if args.jen_kontrola:
+    print("checks: all passed")
+    if args.check:
         return
-    if args.bez_videa:
-        global DIST
-        DIST = KOREN / "dist-zkouska"
-    elif not SLOVA.exists() or not (UVOD / f"uvod-{CFG['video']}.mp4").exists():
-        sys.exit("CHYBA: celý web sestavuje jen správce (chybí seznam osobních slov nebo úvodní video). "
-                 "Na zkoušku použij: python3 build.py --bez-videa")
-    else:  # na web jen to, co prošlo gitem: nic rozdělaného, zkušebního ani skrytého v .gitignore
-        navic = subprocess.run(["git", "-C", str(KOREN), "ls-files", "-o", "zdroj"], capture_output=True, text=True, check=True).stdout
-        navic = [r for r in navic.splitlines() if not r.endswith(".DS_Store")]
-        if navic:
-            sys.exit(f"CHYBA: ve zdroj/ jsou soubory, které git nezná: {navic}")
-    zabal(args.bez_videa)
+    video = not args.no_video
+    if not video:
+        DIST = ROOT / "dist-test"
+    elif not PRIVATE_WORDS.exists() or not (VIDEO / f"uvod-{CFG['video']}.mp4").exists():
+        sys.exit("ERROR: only the maintainer builds the whole website (the list of private words or the video is missing). To try it out: python3 build.py --no-video")
+    else:  # only what went through git goes on the website: nothing half-done, trial or hidden in .gitignore
+        extra = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-o", "coach"], capture_output=True, text=True, check=True).stdout
+        extra = [r for r in extra.splitlines() if not r.endswith(".DS_Store")]
+        if extra:
+            sys.exit(f"ERROR: there are files in coach/ that git doesn't know: {extra}")
+    shutil.rmtree(DIST, ignore_errors=True)
+    for lang, c in TEXTS.items():
+        out = DIST / c["path"]
+        out.mkdir(parents=True, exist_ok=True)
+        website(lang, out, package(lang, out), video and c["video"])
+    # the website isn't indexed: a header for all files, no robots.txt on purpose (Google: noindex works only when robots.txt doesn't block the page)
+    (DIST / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n", encoding="utf-8")
+    if video:
+        add_video()
+    check_dist(video)
 
 
 if __name__ == "__main__":
