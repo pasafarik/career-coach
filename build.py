@@ -204,7 +204,7 @@ def package(lang, out):
     c = TEXTS[lang]
     base = BASE + ("/" + c["path"] if c["path"] else "")
     settings = json.loads(text(COACH / ".claude/settings.json"))
-    changed = {"program/LANGUAGE": lang + "\n", "program/SOURCE": base + "\n", ".claude/settings.json": json.dumps({"language": c["claude_language"], **settings}, ensure_ascii=False, indent=2) + "\n"}
+    changed = {"program/LANGUAGE": lang + "\n", "program/SOURCE": base + "\n", ".claude/settings.json": json.dumps({**({"language": c["claude_language"]} if c["claude_language"] else {}), **settings}, ensure_ascii=False, indent=2) + "\n"}
     names = sorted({rel(p) for p in files()} | set(changed) | {"program/MANIFEST"})
     changed["program/MANIFEST"] = "\n".join(names) + "\n"
     target = out / f"coach-{VERSION}.zip"
@@ -241,7 +241,8 @@ def website(lang, out, base, video):
             sys.exit(f"ERROR: {lang}/{name} has unfilled places: {left}")
         (out / name).write_text(t, encoding="utf-8")
     (out / "sentence.txt").write_text(sentence + "\n", encoding="utf-8")
-    shutil.copyfile(COACH / "program/CHANGELOG.md", out / "CHANGELOG.md")
+    own = ROOT / f"web/CHANGELOG.{lang}.md"  # what's new in the language of the page; without it the English one
+    shutil.copyfile(own if own.exists() else COACH / "program/CHANGELOG.md", out / "CHANGELOG.md")
     (out / "version.json").write_text(json.dumps({"version": VERSION, "zip": f"coach-{VERSION}.zip"}) + "\n", encoding="utf-8")
 
 
@@ -269,7 +270,7 @@ def text_of(p):
 def check_dist(video):
     """What goes on the website: only the listed files and no private word in any text. Anything extra = stop."""
     per_lang = {"index.html", "install.md", "sentence.txt", "CHANGELOG.md", "version.json", "coach.zip", f"coach-{VERSION}.zip"}
-    allowed = {"_headers"} | {f"{c['path'] + '/' if c['path'] else ''}{f}" for c in TEXTS.values() for f in per_lang}
+    allowed = {"_headers", "_redirects"} | {f"{c['path'] + '/' if c['path'] else ''}{f}" for c in TEXTS.values() for f in per_lang}
     if video:
         allowed |= {"uvod.mp4", "uvod.cs.vtt", "uvod.jpg", "_worker.js", "_routes.json"}
     there = {p.relative_to(DIST).as_posix() for p in DIST.rglob("*") if p.is_file() and p.name != ".DS_Store"}
@@ -316,6 +317,8 @@ def main():
         website(lang, out, package(lang, out), video and c["video"])
     # the website isn't indexed: a header for all files, no robots.txt on purpose (Google: noindex works only when robots.txt doesn't block the page)
     (DIST / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n", encoding="utf-8")
+    # addresses of version 0.2.0 (its sentence and its version check); without this Cloudflare answers them with the home page and status 200
+    (DIST / "_redirects").write_text("/instalace.md /install.md 302\n/verze.json /version.json 302\n/ZMENY.md /CHANGELOG.md 302\n", encoding="utf-8")
     if video:
         add_video()
     check_dist(video)

@@ -1,7 +1,7 @@
 # ai-path/SKILL.md: schválené české věty
 
 ## How you measure (level rules)
-- statuses in `my/levels.md`: „prokázáno“ / „kandidát“ / „rozpracováno“
+- statuses in `my/levels.md`: „prokázáno“ / „skoro“ / „rozpracováno“
 
 ## Daily AI step
 - they start doing something by hand: „Než to uděláš ručně: co z toho může udělat AI?“ → „A jak to pak zkontroluješ?“

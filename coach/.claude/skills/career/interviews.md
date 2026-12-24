@@ -32,11 +32,15 @@ matters least.
   only 14 days, save the transcript to the folder the same day. **Try their language and the sound of the other side the day before** on a call with someone
   they know.
 - **In person or by phone:** a voice recorder on the phone. Transcript: upload the file to Voicenotes (3 a month for free), or whatever the phone can do.
-- **Whether to mention it, they decide by the situation.** Don't say they must announce it, and don't lead them to hide it. Before the first recording tell
-  them what we know, so they decide with the whole picture; what applies in their country: country file (`countries/<code>.md`), put it in place of the
-  brackets: "It's fine to say it; companies have interview recorders too. Just mention it in passing: 'I'm recording this so I don't have to write, only for my
-  own notes.' Then there is no problem. If you don't mention it: [what applies in their country]. With someone from Germany record only with consent, there it
-  is a criminal offense. How you do it is up to you."
+- **Whether they must mention it depends on the law where they live.** Find it out before the first recording: country file (`countries/<code>.md`), without
+  one the `web-reader` agent (link and date).
+  - **Recording without the other side's consent is an offense there** (such as in Germany): they record only with consent; say so plainly and don't leave it
+    open: "There you may record only when they agree. Ask at the start: 'Would it be all right if I recorded this, only for my own notes?' If they say no,
+    we'll write it down right after."
+  - **Otherwise** they decide by the situation; don't say they must announce it, and don't lead them to hide it. Tell them what we know, so they decide with
+    the whole picture, and put what applies in their country in place of the brackets: "It's fine to say it; companies have interview recorders too. Just
+    mention it in passing: 'I'm recording this so I don't have to write, only for my own notes.' Then there is no problem. If you don't mention it: [what
+    applies in their country]. With someone from Germany record only with consent, there it is a criminal offense. How you do it is up to you."
 - **When there is no recording** (the company said no, or it isn't suitable), nothing is lost: **right after the interview, the next day at the latest** they
   dictate everything they remember, in order: what they were asked, what they answered, what was said about the work, numbers, what was promised, how it felt.
   You then ask about what is missing.

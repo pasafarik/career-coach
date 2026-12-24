@@ -126,7 +126,9 @@ You can't see their chats on claude.ai or anywhere else, only the files in this 
    never Write to an existing file). At the top `# Iteration trail: <output>`, where it comes from (claude.ai, another chat) and the date; below it the pasted
    text unchanged; at the end "What I changed and why" in their words (one to three sentences, they dictate it).
 3. **They iterated here with you** (steps 2 and 3, when you are only the AI): they copy nothing; you save the trail in the same session, their briefs and
-   feedback word for word, your answers shortened. Instead of a conversation, versions of the document (v1, v2…) saved in the same folder are enough.
+   feedback word for word, your answers shortened.
+
+Instead of a conversation, versions of the document (v1, v2…) saved in the same folder are enough.
 
 ## Evidence template: `my/evidence/level-<N>.md`
 Write it in the user's language. Part A ([SKILL.md](SKILL.md), Evidence of a level) fills in everything up to and including the Safety section; part B the

@@ -56,9 +56,10 @@ request, when approached and result. You don't need phone numbers, e-mails or ad
 
 **Message draft:** they write the brief: to whom, what they are asking for, three sentences about themselves and how they will recognize a good message (short,
 a concrete small request, easy to answer). AI writes a draft from it; they rewrite it in their own words. Show the sample below only when they are stuck, and
-have them rewrite it their own way: > "Hi [name], we haven't seen each other in a long time. I'm looking for a new job where I could bring AI into a team's
-everyday work, and [company] interests > me. Could we find 20 minutes next week, on the phone or over coffee? I'd like to know how things work in your
-[department] and what you're dealing with > right now. Thanks! [signature]"
+have them rewrite it their own way:
+> "Hi [name], we haven't seen each other in a long time. I'm looking for a new job where I could bring AI into a team's everyday work, and [company] interests
+> me. Could we find 20 minutes next week, on the phone or over coffee? I'd like to know how things work in your [department] and what you're dealing with
+> right now. Thanks! [signature]"
 
 - **Both opponents on `sonnet`** for the message (table in [SKILL.md](SKILL.md)); not for further messages on the same pattern. Check yourself: is the request
   concrete and small, and is it easy for the recipient to answer?
@@ -77,7 +78,7 @@ everyday work, and [company] interests > me. Could we find 20 minutes next week,
   - "Who would you need right now, and how would you recognize them?"
   - "Who else should I talk to?"
 - At the end a request: a referral for a concrete position, or another contact.
-- They prepare two sentences about themselves, first on their own, then with you: AI won't hold them up in the conversation (see
+- They prepare two sentences about themselves, first on their own, then with you: they won't have AI to lean on in the conversation (see
   [mock-interview.md](mock-interview.md)).
 
 ## 5. After the conversation (the same day)

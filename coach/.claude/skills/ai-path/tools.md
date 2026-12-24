@@ -32,8 +32,9 @@ before you promise what one can do, verify it on its page or by trying it. State
 3. **Web → table:** the `web-reader` agent reads the pages, the result with links in a table.
 4. **Mail → table → calendar:** an invoice → a row → a reminder of the due date; the user approves.
 5. **Scheduled task → code → alert:** runs by itself and gets in touch only when something has changed.
-6. **Several websites → agents → critic → recommendation:** the shape of the later job-search app. Start every connection with the smallest version: one input,
-   one output, check it, and only then add more.
+6. **Several websites → agents → critic → recommendation:** the shape of the later job-search app.
+
+Start every connection with the smallest version: one input, one output, check it, and only then add more.
 
 ## Smart appliances
 The status of a washing machine, dishwasher or heating can be followed only if the manufacturer makes the data available. Ask about the brand and whether the

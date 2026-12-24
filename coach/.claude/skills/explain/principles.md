@@ -29,7 +29,7 @@ Each principle: what it means · examples from the user's world · show in the f
 - **Show in the folder:** `my/data.js`: one row for every day (date, depth of work, track). From them the code in `my/overview.html` calculates points, streak
   and calendar. "I don't count the points, the code does; I only write the row."
 - **Question for them:** "Which table or export do you have that you'd like to calculate something from?"
-- **Level:** 5–6 (data analyzes on their own data).
+- **Level:** 5–6 (data analyses on their own data).
 
 ### 3. Code instead of an agent
 - **What it means:** what has one right answer and repeats (adding up, counting days, filtering, watching) is done by code; an agent only where judgment is
@@ -104,7 +104,7 @@ Each principle: what it means · examples from the user's world · show in the f
 - **What it means:** first a clear goal, then a plan, then steps so small that each can be verified. At the end what was learned is written down, so that next
   time starts from a better place.
 - **Examples:** weekly plan of the search; online shop: a new template for descriptions first on 5 items, a check, then on all; office: a new procedure first
-  on one agenda.
+  in one area of the work.
 - **Show in the folder:** the daily loop in `CLAUDE.md` (four questions for every task), `my/plan.md` and `my/journal.md` ("what I learned").
 - **Question for them:** "How will you know that this step is done, and done right?"
 - **Level:** all.

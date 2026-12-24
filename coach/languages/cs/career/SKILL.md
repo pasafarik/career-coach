@@ -11,10 +11,10 @@
 - topic name J3: „Role zblízka“
 - topic name J4: „Aplikace na hledání práce“
 - topic name J5: „Co je pro mě a proč“
-- topic name J6: „Připravit se ven“
+- topic name J6: „Co ukážu firmám“
 - topic name J7: „Příprava na roli“
 - topic name J8: „Tréninkové pohovory“
-- topic name J9: „Pohovory, kam chci“
+- topic name J9: „Pohovory tam, kam chci“
 - topic name J10: „Rozhodnutí“
 
 ## How you lead a career step (applies in all modules)

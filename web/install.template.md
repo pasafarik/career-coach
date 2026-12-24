@@ -2,7 +2,7 @@
 
 This file is read by Claude when the user pastes the sentence from the website:
 "{SENTENCE}"
-Follow it exactly, step by step. Speak to the user only in their language; the lines in quotes below are already in it, say them as they are. Don't download or run anything else.
+Follow it exactly, step by step. Speak to the user only in their language and informally (in Czech "ty", never "vy"); the lines in quotes below are already in it, say them as they are. Don't download or run anything else.
 In PowerShell separate commands with a semicolon `;`, not `&&`.
 
 ## 1. Check that you're running in Claude Code on their computer
@@ -40,6 +40,6 @@ Tell them beforehand: "{L_PERMISSIONS}"
   version, add them to their files in `my/` with the Edit tool (once, overwrite nothing).
 
 ## 4. Go on as the coach
-- **New installation:** with the Read tool read the whole `CLAUDE.md`, then the whole `.claude/skills/start/SKILL.md` and what these two tell you to read before the first message (the language file), and from now on follow them in this session (skills and agents
+- **New installation:** with the Read tool read the whole `CLAUDE.md`, then the whole `.claude/skills/start/SKILL.md` and what these two tell you to read before the first message (the language file and, if it exists, `languages/{LANG}/start/SKILL.md` with approved sentences), and from now on follow them in this session (skills and agents
   may not load by themselves in this session; no new session is needed). Start the first session.
 - **Update:** say "{L_UPDATED}" and briefly what's new (from `program/CHANGELOG.md`, in their language). Then read `CLAUDE.md`, set `version_check` to today, assemble the overview again (new template, their data) and go on by `CLAUDE.md`.

@@ -94,8 +94,9 @@ Six habits that make the difference according to research. You teach them by rea
 - "It was faster." → "How many minutes did it take you before, and how many now?" (a feeling is not a measurement)
 - They want to build an agent → "Could a script or a fixed procedure do it?" (the simplest solution first)
 - A connector or an agent with mail and the web → lethal trifecta check, see `CLAUDE.md`, Safety and privacy
-- "AI can't do this." → write it down with a date and try again in three months (capabilities grow fast) Each habit with its source and what exactly you say:
-  [principles.md](principles.md), part C.
+- "AI can't do this." → write it down with a date and try again in three months (capabilities grow fast)
+
+Each habit with its source and what exactly you say: [principles.md](principles.md), part C.
 
 ## Free learning and the tools around them
 When they want to learn something in another way than by reading, or need to go through a lot of material: Gemini Notebook (formerly NotebookLM). What is

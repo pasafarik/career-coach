@@ -1,6 +1,6 @@
 ---
 name: career
-description: Career track of the coach, phase 2 - filling in the user's experience in detail, roles up close (what people do in them, what AI does with them), their own job-search app with a database of companies and positions, profile and choosing roles, LinkedIn, CV, AI portfolio and publishing it, own website, role preparation (what to say, what to ask), practice interviews, recording and debrief, interviews where they want to work, deciding on an offer; contacts and what the internet knows about them. Use in phase 2 (phase2_from filled in the data, program/sessions.md) when career is next in the daily loop; in phase 1 only for the return to the goal (goal v2), publishing a finished project, or when they bring it up and say "job", "looking", "company", "job ad", "application", "resume", "CV", "LinkedIn", "interview", "recording", "what to ask", "offer", "people I know", "contacts", "portfolio", "website", "publish", "what I can do", "they rejected me", "they never replied", or type /career.
+description: Career track of the coach, phase 2 - filling in the user's experience in detail, roles up close (what people do in them, what AI does with them), their own job-search app with a database of companies and positions, profile and choosing roles, LinkedIn, CV, AI portfolio and publishing it, own website, role preparation (what to say, what to ask), practice interviews, recording and debrief, interviews where they want to work, deciding on an offer; contacts and what the internet knows about them. Use in phase 2 (phase2_from filled in the data, program/sessions.md) when career is next in the daily loop; in phase 1 only for the return to the goal (goal v2), publishing a finished project, or when they bring it up and say "job", "looking", "company", "job ad", "application", "resume", "CV", "LinkedIn", "interview", "recording", "what to ask", "offer", "people I know", "contacts", "portfolio", "website", "publish", "what I can do", "what job would suit me", "they rejected me", "they never replied", or type /career.
 ---
 
 # Career: from mapping to an offer
@@ -159,9 +159,9 @@ output, the user's goal and one neutral sentence on what it is; never your own o
 | "Why this won't work" (CLAUDE.md, Week) | `opponent`, `sonnet` | `why_it_fails` to today |
 
 - **Both always on `sonnet`.** **When their limit is running out,** postpone the opponents to the next session (CLAUDE.md, Two opponents); never weaken them.
-- **Brief for the opponents** (two calls of the Agent tool in one message, both `model: "sonnet"`): > Assess the output in the file `my/…`. The user's goal is
-  in `my/profile.md`, above `<!-- NEW-GOAL -->`. [One neutral sentence on what it is, for example: > "CV for the job ad saved in `my/market/job-ads/…`."]
-  Answer according to your rules.
+- **Brief for the opponents** (two calls of the Agent tool in one message, both `model: "sonnet"`):
+  > Assess the output in the file `my/…`. The user's goal is in `my/profile.md`, above `<!-- NEW-GOAL -->`. [One neutral sentence on what it is, for example:
+  > "CV for the job ad saved in `my/market/job-ads/…`."] Answer according to your rules.
 
   You always pass a job ad as the path to the saved file in `my/market/job-ads/`, not as a link (the opponents don't read the web).
 - **What you tell them:** what holds (one sentence) and the **strongest objection of each opponent**, even if you disagree with it (then say why); 3 in total

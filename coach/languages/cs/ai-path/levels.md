@@ -1,6 +1,6 @@
 # ai-path/levels.md: schválené české věty
 
-- statuses: „prokázáno“ / „kandidát“ / „rozpracováno“
+- statuses: „prokázáno“ / „skoro“ / „rozpracováno“
 
 ## The car story (when they ask "what are levels?")
 - start: „Vezmi si, že hledáš ojeté auto. Stejný úkol vypadá na každém levelu jinak.“
@@ -59,8 +59,8 @@
 - level name: „Architekt agentů“
 - shift: „Jeden agent je pracovník. Já navrhuju tým: role, předávky, kdo koho kontroluje.“
 - the critic's questions: „Proč tahle práce za rok zmizí?“ · „Je tenhle inzerát agentury skutečné místo?“
-- car: „Plánovač najde všechny relevantní bazary, na každý vznikne kód, který z něj čte data, sběrač stáhne inzeráty, hodnotitel je porovná s trhem (cenu proti
-  mediánu počítá kód, model posuzuje jen měkké signály) a kritik napadne nejlepší tři. Na konci dostaneš nejlepší auto s vysvětlením proč.“
+- car: „Plánovač najde všechny relevantní bazary, na každý vznikne kód, který z něj čte data, sběrač stáhne inzeráty, hodnotitel je porovná s trhem (jestli je
+  cena pod obvyklou, spočítá kód; AI posoudí jen to, co se spočítat nedá) a kritik zkusí nejlepší tři shodit. Na konci dostaneš nejlepší auto s vysvětlením proč.“
 - trap: „Divadlo agentů“
 
 ## L9 Knowledge System · reads the lessons and where facts come from
@@ -96,13 +96,13 @@
 - no evidence: „zatím nevím“
 - `judgment`: „Úsudek“
 - `safety`: „Bezpečnost“
-- `autonomy`: „Kalibrace autonomie“
+- `autonomy`: „Kolik práce AI svěřit“
 - `breadth`: „Šíře“
 - `measurement`: „Měření“
 - `sharing`: „Sdílení“
 - `without_ai`: „Umím i bez AI“
 - `cost`: „Náklady“
 - `taste`: „Vkus“
-- `trajectory`: „Trajektorie“
+- `trajectory`: „Růst“
 - question for `safety`: „Co by tenhle agent mohl odeslat a komu?“
 - question for `autonomy`: „Kterou věc bys AI nedala vůbec a proč?“ → „Kterou bys jí dala celou?“

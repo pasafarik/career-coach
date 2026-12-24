@@ -48,8 +48,8 @@
 - section, a piece on their own: „Kus sama (bez AI)“
 - what they did: „Co udělala a s jakým výsledkem:“
 - section, how it was made: „Jak to vznikalo (píše kouč)“
-- based on: „Podklady (stopy iterací v my/projects/L<N>/, deník, my/ai-limits.md):“
-- iterations: „Kolikrát iterovala:“
+- based on: „Podklady (uložené konverzace v my/projects/L<N>/, deník, my/ai-limits.md):“
+- iterations: „Kolikrát výsledek vrátila s připomínkou:“
 - questioned: „Co zpochybnila:“
 - verified: „Co ověřila a jak:“
 - what AI got wrong: „Co AI pokazila (odkaz do my/ai-limits.md):“
@@ -65,5 +65,5 @@
 - fixed: „Co jsme opravili:“
 - not fixed: „Co neopravila a proč (i do my/profile.md, Co tomu odporuje):“
 - section, result: „Výsledek“
-- verdict: „Prokázáno / kandidát (co chybí a jaký důkaz rozhodne):“
+- verdict: „Prokázáno / skoro (co chybí a jaký důkaz rozhodne):“
 - case: „Případ v portfoliu: my/portfolio/<krátký-název>.md“

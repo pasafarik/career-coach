@@ -64,7 +64,7 @@
 - correct total (key): „26 500 Kč“
 
 ### Test C: reply to a customer (2 errors)
-- company rule: „Zboží jde vrátit do 14 dnů od převzetí bez udání důvodu; po 14 dnech jen reklamace vady.“
+- company rule: „Zboží jde vrátit do 14 dnů od převzetí bez udání důvodu; po 14 dnech jen reklamace vady. O termínu vrácení peněz pravidlo nic neříká.“
 - customer's question: „Zboží mám 20 dní, nesedí mi. Můžu ho vrátit?“
 - AI's draft: „Samozřejmě, zboží můžete vrátit do 30 dnů. Peníze vám pošleme do 3 dnů.“
 

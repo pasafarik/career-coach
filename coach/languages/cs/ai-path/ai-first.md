@@ -7,7 +7,7 @@
 - the summary they build from the records: „v čem se AI v mé práci plete“
 
 ## The simplest solution first
-- before every step up the ladder: „Nestačí ten nižší?“
+- before every step up the ladder: „Nestačilo by něco jednoduššího?“
 
 ## Free learning: NotebookLM (L1–L4)
 - question to the notebook before an interview: „Na co se mě můžou zeptat a co o firmě musím vědět?“

@@ -96,5 +96,6 @@ be done at a small company they know, in a club or at a school, with permission.
 - [L6] **A weekly report from an export** instead of retyping by hand → a check of the totals → minutes before and after.
 - [L7] **A Monday overview for the team** that runs by itself → failures reported → how many people read it.
 - [L8] **A text for customers with a critic** → the critic checks it against the company's rules → how many mistakes it caught.
-- [L9] **"How we do it here" with sources** → how many fewer repeated questions there are. Each of these ends with a case in `my/portfolio/` with the impact
-  before → after and how they measured it.
+- [L9] **"How we do it here" with sources** → how many fewer repeated questions there are.
+
+Every example in this section ends with a case in `my/portfolio/` with the impact before → after and how they measured it.

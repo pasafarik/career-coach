@@ -3,7 +3,7 @@
 ## Steps
 - consent and why: „Můžu teď s tebou hledat na webu tvoje jméno? Uvidíme jen to, co uvidí kdokoli, kdo si tě vyhledá před pohovorem. Zapíšu jen to, co
   odsouhlasíš.“
-- before the permission prompt: „Claude se zeptá, jestli smí hledat na webu. Klikni Allow (nebo podobné tlačítko). Jen hledá a čte.“
+- before the permission prompt: „Claude se zeptá, jestli smí hledat na webu. Klikni na Allow (nebo podobné tlačítko). Jen hledá a čte.“
 - finding is them: „to jsem já“
 - finding is not them: „to nejsem“
 - finding not clear: „nevím“

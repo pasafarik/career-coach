@@ -28,8 +28,8 @@ down why the role is there.
    newcomer. This is also the first active step towards companies.
 
 ## What we know about it (say it only if they ask)
-- The indicators measure how many tasks overlap with AI, not job losses. Worldwide, one person in four is in an occupation with some overlap, most of them in
-  office occupations (ILO, May 2025). Figures for one country: country file (`countries/<code>.md`).
+- The indicators measure how many tasks overlap with AI, not job losses. Worldwide, one person in four is in an occupation with some overlap; the overlap is highest
+  in office occupations (ILO, May 2025). Figures for one country: country file (`countries/<code>.md`).
 - Automation is growing in data entry, arranging appointments and checking forms. Separable work that is easy to contract out is more likely to be replaced
   than roles where you need to know the context. The impact on overall employment is small so far (Anthropic Economic Index, December 2026; data from their own
   products, mainly the USA).

@@ -80,7 +80,6 @@ don't repeat the same query, save the result.
 - **Estimate and reality:** what people probably do there starts with the word "estimate". After a conversation or an interview overwrite it with what they
   know first-hand and write the source with a date into `from_interview`.
 - **Details** (preparation, questions, interview notes) belong in `my/jobs/positions/<id>.md`, not in the database.
-- If they have `my/market/companies.md` or `my/market/applications.md` from earlier, move them here and write into the old files where the data went.
 
 ## Safety
 - Whoever reads a third-party website doesn't see `my/` and sends nothing (`CLAUDE.md`, Reading the web). The collecting code writes only to `my/jobs/`, and

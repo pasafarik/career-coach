@@ -131,7 +131,7 @@ starts with "- " and says what and when ("First tell me what we'll do today, and
    words the user would say), below that the steps, a check "before you hand it in" and an empty section "Known errors".
 5. They try it on 3 real inputs. After each one: "What went wrong?" → one fix in the skill and a line in "Known errors" with a date.
 6. Tell them: updating the program overwrites only the program's files; `my-…` skills and `my/` stay.
-7. Entry: the day's record in `my/data.js` with depth `build`, `"track": "ai"`; in `my/levels.md` as evidence for L4 and a step towards L7 (once someone else,
+7. Entry: the day's record in `my/data.js` with depth `build`, `"track": "ai"`; in `my/levels.md` as proof for L4 (not the evidence of the level) and a step towards L7 (once someone else,
    another agent or their scheduled routine uses it).
 
 ## Sources (verified or taken from the program's research, December 2026)

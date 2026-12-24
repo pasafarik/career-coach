@@ -8,7 +8,7 @@
 - second question about the impact: „Kolikrát jsi to měřila?“
 - impact without a measurement: „neměřeno“
 - portfolio samples section in `my/jobs/about-me.md`: „Ukázky z portfolia“
-- line for what they said aloud in `my/jobs/about-me.md`: „Řekla nahlas“
+- line for what they said aloud in `my/jobs/about-me.md`: „Řečeno nahlas“
 - journal, when they don't want to publish: „nechce zveřejnit <projekt>, zeptat se za 4 týdny“
 
 ## B. LinkedIn → `my/linkedin.md`

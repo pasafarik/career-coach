@@ -3,11 +3,11 @@
 ## A. AI-first principles
 
 ### 1. Every website is a structure an agent can read, so code can be written for it
-- principle: „Každý web je struktura, kterou agent přečte, takže na něj jde napsat kód.“
+- principle: „Na webu bývají stejné údaje pořád na stejných místech, takže je místo tebe může číst kód.“
 - question: „Kterou stránku si otevíráš pořád znovu, abys zjistila, jestli je tam něco nového?“
 
 ### 2. Data are numbers that code can get to
-- principle: „Data jsou čísla, ke kterým jde přistupovat kódem.“
+- principle: „Výpis nebo tabulka jsou čísla a ta ti přesně spočítá kód.“
 - show in the folder: „Já body nepočítám, počítá je kód; já jen zapíšu řádek.“
 - question: „Kterou tabulku nebo export máš, ze kterého by sis ráda něco spočítala?“
 
@@ -25,12 +25,12 @@
 - question after every use: „Co by příště mělo být v návodu jinak?“
 
 ### 6. Structure in folders with a README, state in files, not in the chat
-- principle: „Struktura ve složkách s README, stav v souborech, ne v chatu.“
+- principle: „Každé téma má svoji složku a všechno důležité je v souborech, ne v chatu.“
 - show in the folder: „Všechno je uložené v souborech.“
 - question: „Kdyby zítra tvou práci převzal někdo jiný, našel by v souborech, kde jsi skončila?“
 
 ### 7. Every correction becomes memory with a reason
-- principle: „Každá oprava se stane pamětí s důvodem.“
+- principle: „Když AI opravíš, zapiš si pravidlo a proč, ať se ta chyba neopakuje.“
 - examples of rules: „U firem mi vždycky dej odkaz, protože jsem jednou hledala firmu, která už neexistovala.“, „V e-mailech firmám vykej, protože…“, „Nepiš o
   materiálu nic, co není v tabulce, protože…“
 - the part in `my/ai-limits.md`: „co s tím dělám příště“
@@ -39,7 +39,7 @@
 
 ### 8. Agents check agents
 - principle: „Agenti kontrolují agenty.“
-- question: „Kdo by měl tenhle výstup rozporovat, než ho pošleš ven?“
+- question: „Kdo by v tom měl hledat chyby, než to pošleš ven?“
 
 ### 9. Check every number against a second source
 - principle: „Každé číslo ověřit druhým zdrojem.“
@@ -47,12 +47,12 @@
 - after the answer: „A kde bys ho ověřila podruhé?“
 
 ### 10. Goal → plan → small steps → verify → write down the lesson
-- principle: „Cíl → plán → malé kroky → ověřit → zapsat poučení.“
+- principle: „Nejdřív cíl, pak plán a malé kroky. Každý hned ověříš a na konci si zapíšeš, co ses naučila.“
 - the part of the journal entry: „co jsem se naučila“
 - question: „Jak poznáš, že je tenhle krok hotový a správně?“
 
 ### 11. Build a process that produces the answer, not just the answer
-- principle: „Stavět proces, který odpověď vyrábí, ne jen odpověď.“
+- principle: „Když se na něco ptáš pořád dokola, postav si postup, který ti odpověď připraví sám.“
 - example of a repeated question: „Najdi mi nové nabídky.“
 - question: „Na co se AI ptáš pořád dokola?“
 - after the answer: „Co by muselo existovat, aby ses ptát nemusela?“

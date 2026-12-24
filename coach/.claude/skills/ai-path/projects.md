@@ -44,9 +44,11 @@ Status: idea / chosen / done / paused (and why).
      or downloaded. 7: it changes by itself, even when they aren't looking. 8: a choice from many options from several places, where a mistake is expensive. 9:
      it comes back and should be smarter next time.
    - Usual ceilings (the program's experience, not a rule): repairing an appliance 3–4, meal plan 4–5, family chores 5–7, household money 6–7, a big purchase
-     8, job search 9 and up. **If nothing comes up even after follow-up questions,** ask about three areas where almost everyone has something: money (do you
-     know where it goes every month?), things around the house (can you find the warranty and the manual when something breaks?), food and shopping (how many
-     times a week do you wonder what to cook?). Take the one where they say "yes, that annoys me"; the ceiling is usually 4–6.
+     8, job search 9 and up.
+
+   **If nothing comes up even after follow-up questions,** ask about three areas where almost everyone has something: money (do you know where it goes every
+   month?), things around the house (can you find the warranty and the manual when something breaks?), food and shopping (how many times a week do you wonder
+   what to cook?). Take the one where they say "yes, that annoys me"; the ceiling is usually 4–6.
 4. **The user decides.** You give a recommendation and one reason. If they choose something you think won't work, say why and what would convince you; then go
    for it.
 5. **Measure the "before":** what it costs now (stopwatch, number of mistakes, amount). Record an estimate as an estimate.

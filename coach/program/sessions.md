@@ -67,7 +67,7 @@ it quickly and well.
 Goal: a role where they bring AI in and prove the impact, and keep growing in working with AI. Career (J) and AI (A) alternate: after every career topic one AI
 topic. **The job search has its own short chats** "Job search · <topic>", learning has "AI · <topic>". For every topic and every day a new chat, always in the
 user's folder; the coach creates it. All of them read the same files. From the first approach at least one step towards companies a week. The detailed steps of
-C are in the skill `career`.
+J are in the skill `career`.
 
 | Topic | Goal | Content |
 |---|---|---|

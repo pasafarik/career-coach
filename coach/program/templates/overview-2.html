@@ -70,7 +70,7 @@ const TEXTS = {
     noProjects: "Zatím žádný projekt. Každý tvůj projekt s AI sem přibude, i rozpracovaný.", noName: "bez názvu", level: "level", aimsAt: "míří na",
     workWithAi: "Práce s AI: level {n} z 12", workWithAiNone: "Práce s AI: level zjistíme spolu",
     legend: "Plná tečka = prokázáno · obrys = skoro, chybí důkaz · tlumená = rozpracováno",
-    evaluationSoon: "Od posledního ohlédnutí máš za sebou {t} práce: příště se podíváme, co ses naučila a na jakém jsi levelu.", evaluationLater: "Práce od posledního ohlédnutí: {t}. Další přijde asi po 10 hodinách nebo po větším projektu.",
+    evaluationSoon: "Od posledního vyhodnocení máš za sebou {t} práce: příště se podíváme, co nového umíš a na jakém jsi levelu.", evaluationLater: "Práce od posledního vyhodnocení: {t}. Další vyhodnocení přijde asi po 10 hodinách nebo po větším projektu.",
     dimensions: "Jak pracuješ s AI (0–3)", unknown: "zatím nevím", points: "body", streak: "série", longest: "nejdelší série", activity: "Aktivita", pointsPlus: "30+ bodů",
     beforeStart: "před začátkem", notYet: "ještě nebyl", days: (n) => n + (n === 1 ? " den" : n >= 2 && n <= 4 ? " dny" : " dní"), dayPoints: (n) => n + " bodů",
     dayMonth: (d) => d.getDate() + ". " + (d.getMonth() + 1) + ".", weekdays: ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"],
@@ -107,7 +107,9 @@ function errorCard(t, title, text, details) {
 }
 
 if (typeof document !== "undefined" && typeof DATA === "undefined") {
-  const t = TEXTS[(navigator.language || "en").slice(0, 2)] || TEXTS.en;
+  // the data can't be read, but the language is still in the text of the script
+  const found = Array.from(document.scripts).map((s) => /"lang":\s*"(\w+)"/.exec(s.textContent)).find(Boolean);
+  const t = TEXTS[found && found[1]] || TEXTS.en;
   document.title = t.title;
   document.getElementById("overview").append(errorCard(t, t.errorLoad, t.errorLoadText,
     ["my/data.js can't be read as JavaScript (a straight quote in a text, a missing comma or a damaged marker)."]));

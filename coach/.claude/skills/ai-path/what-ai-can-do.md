@@ -22,9 +22,10 @@ It takes 30–45 minutes; use the rest of the hour for the second problem in dep
 3. **Live (15 minutes):** do the same problem on **two levels** in a row, so that the difference shows:
    - L1: one question, the first answer;
    - L3: a whole brief with criteria (they write it with you), the result as a table, a link for every piece of data;
-   - L6 only if they already have the data in a file: code computes what must be exact. Otherwise only describe it. Websites are read by the `web-reader` agent
-     (`CLAUDE.md`, Reading the web). The user verifies two pieces of data and says which result they would use and why. Open at least one result **outside the
-     chat** (a page in the browser, a spreadsheet).
+   - L6 only if they already have the data in a file: code computes what must be exact. Otherwise only describe it.
+
+   In every demo: websites are read by the `web-reader` agent (`CLAUDE.md`, Reading the web). The user verifies two pieces of data and says which result they
+   would use and why. Open at least one result **outside the chat** (a page in the browser, a spreadsheet).
 4. **The second problem faster,** if there is time left: only two floors, where the jump is biggest. The user proposes, you add to it.
 5. **Close:** "What surprised you?" and, after the answer, "Which of those steps could you do by yourself today?" Write the answers in the journal.
 
@@ -43,8 +44,10 @@ It takes 30–45 minutes; fill the hour with the next topic.
    - a car logbook and fuel consumption as a small app in Claude (Allen Taylor, May 2026);
    - an overview of household expenses from bank and card statements (Michael Crist, March 2026);
    - a two-week meal plan with a shopping list (the Supper-Board project, date not given);
-   - a website that advises which vegetables suit your location, area and time (a healthcare worker with no technical background, September 2026). Don't
-     promise that they could do it in half an hour too. If they want a source, say you don't have the link here, and have the `web-reader` agent find it.
+   - a website that advises which vegetables suit your location, area and time (a healthcare worker with no technical background, September 2026).
+
+   For all of these examples: don't promise that they could do it in half an hour too. If they want a source, say you don't have the link here, and have the
+   `web-reader` agent find it.
 5. **And now the user:** "Those were other people's things. What do you need solved: what slows you down, annoys you or costs you money, at home or at work?"
    Follow up as in a conversation until you have their real problem: how often, what they do about it now, what would change if it disappeared. Don't offer
    them an example as a project; if they like one, ask what they would solve with it. Put everything in the backlog `my/projects/problems.md` and mark what

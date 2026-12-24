@@ -4,7 +4,7 @@
   "folder": "Kariera",
   "claude_language": "czech",
   "video": true,
-  "sentence": "Nainstaluj si kariérního kouče. Než něco spustíš, řekni mi, že se Claude zeptá na povolení a že mám kliknout Allow. Pak stáhni soubor {BASE_URL}/install.md do téhle složky příkazem (ve Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; na Macu: curl -fsSL -o install.md {BASE_URL}/install.md), ne nástrojem na čtení webu. Přečti ho celý a postupuj přesně podle něj.",
+  "sentence": "Nainstaluj mi kariérního kouče. Než něco spustíš, řekni mi, že se Claude zeptá na povolení a že mám kliknout Allow. Pak stáhni soubor {BASE_URL}/install.md do téhle složky příkazem (ve Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; na Macu: curl -fsSL -o install.md {BASE_URL}/install.md), ne nástrojem na čtení webu. Přečti ho celý a postupuj přesně podle něj.",
   "install": {
    "L_WRONG_PLACE": "Kouč běží jen v aplikaci Claude v záložce **Code** na tvém počítači. Nahoře klikni na záložku Code, pak na + New a vlož tam stejnou větu znovu.",
    "L_CREATE_FOLDER": "Založím ti složku Kariera ve tvé domovské složce a přesunu se do ní. Claude se zeptá na povolení vytvořit složku a pak na přesun; obojí povol (Allow).",
@@ -12,9 +12,9 @@
    "L_PICK_FOLDER": "Klikni na + New, pod polem na zprávu vyber složku Kariera (je ve tvé domovské složce) a vlož větu z webu znovu.",
    "L_ALREADY": "Kouče už máš, jdeme dál.",
    "L_NEW_VERSION": "Vyšla verze {VERSION}. Chceš ji nainstalovat? Tvoje poznámky zůstanou, jak jsou.",
-   "L_OLD": "V téhle složce je starší verze kouče a ta se na novou převést nedá. Nic v ní neměním. Přejmenuj ji, třeba na Kariera-stara, a vlož větu z webu znovu.",
+   "L_OLD": "V téhle složce je starší verze kouče a ta se na novou převést nedá. Nic v ní neměním. Přejmenuj ji, třeba na Kariera-stara, pak klikni na + New a vlož větu z webu tam.",
    "L_OTHER_FILES": "V téhle složce už jsou jiné soubory. Je to ta správná?",
-   "L_PERMISSIONS": "Teď se tě Claude několikrát (asi čtyřikrát, při aktualizaci víckrát) zeptá na povolení: stáhnout program z webu, rozbalit ho do téhle složky a smazat stažený balíček. Pokaždé klikni na Allow. Program je sada textových souborů; nic se neinstaluje a z tvého počítače se nic neodesílá.",
+   "L_PERMISSIONS": "Teď se tě Claude několikrát (asi čtyřikrát, při aktualizaci víckrát) zeptá na povolení: stáhnout program z webu, rozbalit ho do téhle složky, smazat stažený balíček a při aktualizaci i staré soubory programu. Pokaždé klikni na Allow. Program je sada textových souborů; nic se neinstaluje a instalace nic z tvého počítače neodesílá.",
    "L_UPDATED": "Hotovo, máš verzi {VERSION}."
   },
   "page": {
@@ -49,7 +49,7 @@
  "en": {
   "path": "en",
   "folder": "Career",
-  "claude_language": "english",
+  "claude_language": "",
   "video": false,
   "sentence": "Install the career coach. Before you run anything, tell me that Claude will ask for permission and that I should click Allow. Then download the file {BASE_URL}/install.md into this folder with a command (on Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; on a Mac: curl -fsSL -o install.md {BASE_URL}/install.md), not with a tool for reading the web. Read all of it and follow it exactly.",
   "install": {
@@ -59,15 +59,15 @@
    "L_PICK_FOLDER": "Click + New, choose the folder Career under the message box (it's in your home folder) and paste the sentence from the website again.",
    "L_ALREADY": "You already have the coach, let's go on.",
    "L_NEW_VERSION": "Version {VERSION} is out. Do you want to install it? Your notes stay as they are.",
-   "L_OLD": "There's an older version of the coach in this folder and it can't be converted to the new one. I'm not changing anything in it. Rename it, for instance to Career-old, and paste the sentence from the website again.",
+   "L_OLD": "There's an older version of the coach in this folder and it can't be converted to the new one. I'm not changing anything in it. Rename it, for instance to Career-old, then click + New and paste the sentence from the website there.",
    "L_OTHER_FILES": "There are already other files in this folder. Is it the right one?",
-   "L_PERMISSIONS": "Claude will now ask you for permission several times (about four times, more when updating): to download the program from the website, to unpack it into this folder and to delete the downloaded package. Click Allow each time. The program is a set of text files; nothing gets installed and nothing is sent from your computer.",
+   "L_PERMISSIONS": "Claude will now ask you for permission several times (about four times, more when updating): to download the program from the website, to unpack it into this folder, to delete the downloaded package and, when updating, old program files too. Click Allow each time. The program is a set of text files; nothing gets installed and the installation sends nothing from your computer.",
    "L_UPDATED": "Done, you have version {VERSION}."
   },
   "page": {
    "title": "Career Coach",
    "description": "A program with an AI coach in the Claude app: from the worry that AI will replace you to a job where you're the one bringing AI in.",
-   "lead": "From the worry that AI will replace you to a job where you're the one bringing AI in, and you can show what it achieved. Along the way you build an AI portfolio: projects you can show to companies.",
+   "lead": "From the worry that AI will replace you to a job where you're the one bringing AI in, and you can show what it achieved. Along the way you build an AI portfolio: projects you can show to companies. A job where you'll grow, that you'll enjoy and that makes you worth more on the market.",
    "subtitles": "English",
    "how": "How to start",
    "steps": [
