@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "effortLevel": "medium",
+  "permissions": {
+    "allow": [
+      "Edit(moje/**)",
+      "Bash(cp -R program/sablony/moje moje)",
+      "PowerShell(Copy-Item -Recurse program/sablony/moje moje)",
+      "Bash(cat program/sablony/prehled-1.html moje/data.js program/sablony/prehled-2.html)",
+      "Bash(cat program/sablony/prehled-1.html moje/data.js program/sablony/prehled-2.html > moje/prehled.html)",
+      "PowerShell(cmd /c copy /b /y program\\sablony\\prehled-1.html+moje\\data.js+program\\sablony\\prehled-2.html moje\\prehled.html)",
+      "Bash(open moje/prehled.html)",
+      "PowerShell(start moje\\prehled.html)"
+    ]
+  }
+}

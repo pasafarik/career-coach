@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kariérní kouč</title>
+<meta name="description" content="Program s AI koučem v aplikaci Claude: z obavy, že tě AI nahradí, k práci, kde AI zavádíš ty.">
+<style>
+  body { margin: 0; background: #000; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  main { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 48px 24px; }
+  .sirka { width: 100%; max-width: 1120px; }
+  .hlava { display: flex; flex-direction: column; gap: 12px; }
+  h1 { margin: 0; font-size: clamp(40px, 4.5vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+  .podtitul { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 500; color: #a1a1a6; max-width: 820px; }
+  .dlazdice { display: flex; flex-wrap: wrap; gap: 16px; }
+  .karta { border-radius: 28px; background: #1c1c1e; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+  .velka { flex: 2 1 560px; min-width: 0; }
+  .sloupec { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .sloupec .karta { flex: 1 1 auto; }
+  h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .zelena { color: #30d158; } .modra { color: #0a84ff; } .oranzova { color: #ff9f0a; }
+  p, li { font-size: 17px; line-height: 1.45; font-weight: 500; color: #a1a1a6; }
+  p { margin: 0; }
+  ol, ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+  li strong, p strong { color: #f5f5f7; }
+  a { color: #0a84ff; } a:hover { color: #409cff; }
+  .veta { background: #000; border-radius: 16px; padding: 16px 18px; font-size: 15px; line-height: 1.5; color: #f5f5f7; word-break: break-word; }
+  .tlacitko { align-self: flex-start; min-height: 48px; padding: 0 28px; border: 0; border-radius: 980px; background: #0a84ff; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .tlacitko:hover { background: #409cff; }
+  .male { font-size: 14px; color: #8e8e93; }
+  footer { font-size: 13px; color: #8e8e93; }
+  .video video { width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; background: #1c1c1e; display: block; }
+  video::cue { font-size: 0.9em; background: rgba(28, 28, 30, 0.85); }
+</style>
+</head>
+<body>
+<main>
+  <div class="sirka hlava">
+    <h1>Kariérní kouč</h1>
+    <p class="podtitul">Z obavy, že tě AI nahradí, k práci, kde AI zavádíš ty a ukážeš, co to přineslo. Cestou si postavíš
+      AI portfolio: projekty, které ukážeš firmám. Práce, kde porosteš, která tě bude bavit a kde si upevníš hodnotu na trhu.</p>
+  </div>
+  <div class="sirka video">
+    <video controls preload="metadata" poster="uvod.jpg" playsinline>
+      <source src="uvod.mp4" type="video/mp4">
+      <track kind="subtitles" srclang="cs" label="Čeština" src="uvod.cs.vtt" default>
+    </video>
+  </div>
+  <div class="sirka dlazdice">
+    <section class="karta velka">
+      <h2 class="zelena">Jak začít</h2>
+      <ol>
+        <li>Otevři aplikaci <strong>Claude</strong> na počítači a nahoře klikni na záložku <strong>Code</strong>.</li>
+        <li>Klikni na <strong>+ New</strong>. Napoprvé složku nevybírej, kouč ti ji založí sám.</li>
+        <li>Zkopíruj tuhle větu, vlož ji do pole na zprávu a odešli. Když se Claude zeptá na povolení, klikni
+          <strong>Allow</strong>. Kouč založí složku <strong>Kariera</strong> a dál tě vede.</li>
+      </ol>
+      <div class="veta" id="veta">{VETA}</div>
+      <button class="tlacitko" type="button" id="kopirovat">Zkopírovat větu</button>
+      <p><strong>Příště:</strong> Code → + New → pod polem na zprávu vyber složku <strong>Kariera</strong> → napiš třeba „ahoj, jdeme na to“. Větu už nevkládej. Chat pak vidíš v levém panelu u složky Kariera.</p>
+      <p class="male">Popisky v aplikaci se mohou trochu lišit. Když něco nenajdeš, napiš to Claudovi vlastními slovy.</p>
+    </section>
+    <div class="sloupec">
+      <section class="karta">
+        <h2 class="modra">Co tě čeká</h2>
+        <ul>
+          <li>Aspoň hodina soustředěné práce, ideálně každý den.</li>
+          <li>Nejdřív učení s AI na vlastních projektech, pak hledání práce.</li>
+          <li>AI portfolio: projekty na LinkedIn a na vlastní web.</li>
+          <li>Přehled pokroku: levely, projekty, body, série.</li>
+        </ul>
+      </section>
+      <section class="karta">
+        <h2 class="oranzova">Co potřebuješ</h2>
+        <p>Aplikaci <a href="https://claude.com/download">Claude</a> pro Windows nebo Mac s tarifem Pro.
+          Tvoje poznámky jsou soubory ve složce Kariera na tvém počítači. Kouč je čte přes Claude a přehled pokroku ukládá jako soukromou stránku ve tvém účtu Claude.</p>
+      </section>
+    </div>
+  </div>
+  <footer class="sirka">Verze {VERZE} · <a href="ZMENY.md">Co je nového</a></footer>
+</main>
+<script>
+  document.getElementById("kopirovat").addEventListener("click", async (e) => {
+    const text = document.getElementById("veta").textContent;
+    try { await navigator.clipboard.writeText(text); e.target.textContent = "Zkopírováno"; }
+    catch (chyba) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("veta"));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      e.target.textContent = "Označeno: zkopíruj Ctrl+C (na Macu Cmd+C)";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "verze": "0.2.0",
+  "web_url": "https://mojekariera.pages.dev",
+  "poznamka": "Hosting Cloudflare Pages. Web se nemá indexovat (_headers + meta robots).",
+  "veta": "Nainstaluj si kariérního kouče. Než něco spustíš, řekni mi, že se Claude zeptá na povolení a že mám kliknout Allow. Pak stáhni soubor {WEB_URL}/instalace.md do téhle složky příkazem (ve Windows: Invoke-WebRequest -UseBasicParsing -Uri {WEB_URL}/instalace.md -OutFile instalace.md; na Macu: curl -fsSL -o instalace.md {WEB_URL}/instalace.md), ne nástrojem na čtení webu. Přečti ho celý a postupuj přesně podle něj.",
+  "video": "v15"
+}

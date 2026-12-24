@@ -1,0 +1,7 @@
+dist/
+dist-zkouska/
+.DS_Store
+__pycache__/
+settings.local.json
+# zkušební osobní soubory do programu nepatří
+/zdroj/moje/
