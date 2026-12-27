@@ -17,6 +17,7 @@ Checks (all must pass, otherwise nothing is packaged):
   9. the version in build-config.json = coach/program/VERSION and has an entry in CHANGELOG.md
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -37,6 +38,7 @@ VERSION = CFG["version"]
 BASE = CFG["web_url"].rstrip("/")
 PRIVATE_WORDS = ROOT.parent / "skill" / "build-zakazane.txt"  # outside the project, only the maintainer has it
 VIDEO = ROOT.parent / "uvod"  # the introductory video, outside the project too
+PIECE = 1024 * 1024  # the video is on the website also cut into pieces, why: web/_worker.js
 TEXT_FILES = {".md", ".py", ".json", ".html", ".txt", ".ics", ".js", ".yml", ""}
 DRAMA = ["tvrdá práce", "žádná omáčka", "tvrdé požadavky", "čas vypršel", "volba je na tobě", "nebudu tě chválit", "odmakat"]
 PERSONAL = re.compile(r"[\w.+-]+@(?!example\.)[\w-]+\.[a-z]{2,}|(?<!\d)(?:\+420 ?)?[1-9]\d{2} \d{3} \d{3}(?! ?\d)", re.I)  # e-mail, phone
@@ -256,10 +258,16 @@ def add_video():
     if (DIST / "uvod.mp4").stat().st_size > 25 * 1024 * 1024:
         sys.exit("ERROR: uvod.mp4 is over 25 MiB (Cloudflare limit per file)")
     # the video in parts (HTTP Range): without it seeking doesn't work in Chrome
+    data = (DIST / "uvod.mp4").read_bytes()
+    (DIST / "video").mkdir()
+    for i in range(0, len(data), PIECE):
+        (DIST / f"video/{i // PIECE}.bin").write_bytes(data[i:i + PIECE])
     worker = text(ROOT / "web/_worker.js")
-    if worker.count("0/*VIDEO_LENGTH*/") != 1:
-        sys.exit("ERROR: web/_worker.js has no place for the length of the video")
-    (DIST / "_worker.js").write_text(worker.replace("0/*VIDEO_LENGTH*/", str((DIST / "uvod.mp4").stat().st_size)), encoding="utf-8")
+    for place, value in (("0/*VIDEO_LENGTH*/", len(data)), ("0/*PIECE_LENGTH*/", PIECE), ("0/*VIDEO_HASH*/", hashlib.sha256(data).hexdigest()[:32])):
+        if worker.count(place) != 1:
+            sys.exit(f"ERROR: web/_worker.js has no place {place}")
+        worker = worker.replace(place, str(value))
+    (DIST / "_worker.js").write_text(worker, encoding="utf-8")
     shutil.copyfile(ROOT / "web/_routes.json", DIST / "_routes.json")
 
 
@@ -272,12 +280,12 @@ def check_dist(video):
     per_lang = {"index.html", "install.md", "sentence.txt", "CHANGELOG.md", "version.json", "coach.zip", f"coach-{VERSION}.zip"}
     allowed = {"_headers", "_redirects"} | {f"{c['path'] + '/' if c['path'] else ''}{f}" for c in TEXTS.values() for f in per_lang}
     if video:
-        allowed |= {"uvod.mp4", "uvod.cs.vtt", "uvod.jpg", "_worker.js", "_routes.json"}
+        allowed |= {"uvod.mp4", "uvod.cs.vtt", "uvod.jpg", "_worker.js", "_routes.json"} | {f"video/{i}.bin" for i in range(-(-(DIST / "uvod.mp4").stat().st_size // PIECE))}
     there = {p.relative_to(DIST).as_posix() for p in DIST.rglob("*") if p.is_file() and p.name != ".DS_Store"}
     if there != allowed:
         sys.exit(f"ERROR: dist differs from the list: extra {sorted(there - allowed)}, missing {sorted(allowed - there)}")
     for p in DIST.rglob("*"):
-        if p.is_file() and p.suffix not in {".zip", ".mp4", ".jpg"} and p.name != ".DS_Store":
+        if p.is_file() and p.suffix not in {".zip", ".mp4", ".jpg", ".bin"} and p.name != ".DS_Store":
             for w in private_words():
                 if w.search(nfc(text_of(p))):
                     sys.exit(f"ERROR: private word '{w.search(nfc(text_of(p)))[0]}' in dist/{p.relative_to(DIST)}")
