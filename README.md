@@ -11,13 +11,15 @@ The instructions are in English; **the coach speaks the user's language**. Czech
 Choose what is closest to you. You don't need Claude for it.
 
 1. **In words.** The **Issues** tab at the top → **New issue** → **Idea or problem**. Write what doesn't fit or what you would add, a few sentences are enough.
-2. **By editing the text in the browser.** Open a file, click the pencil, edit the text and click **Commit changes…**. In the window **switch to the second option**, **Create a new branch for this commit and start
-   a pull request** (the first one, preselected, would change the program directly without a review). Then **Propose changes** → **Create pull request**.
-3. **With your own Claude Code.** Open the whole project in it (not just the folder `coach/`) and say what you want to change. It reads the rules from [CLAUDE.md](CLAUDE.md) by itself. The check needs Python 3 and
-   Node.js; if you don't have them, it runs on GitHub.
+2. **By editing the text in the browser.** Open a file, click the pencil and confirm **Fork this repository** if GitHub asks (it makes your own copy, nothing changes here). Edit the text, click **Commit changes…**,
+   then **Propose changes** and **Create pull request**.
+3. **With your own Claude Code.** Make your own copy with the **Fork** button, open the whole project in Claude Code (not just the folder `coach/`) and say what you want to change. It reads the rules from
+   [CLAUDE.md](CLAUDE.md) by itself. The check needs Python 3 and Node.js; if you don't have them, it runs on GitHub.
 
-**What happens then:** the proposal goes through an automatic check and the maintainer accepts it, returns it or rejects it. Nothing gets to the users by itself. Only the maintainer releases a new version. By
-sending a proposal you agree that the maintainer may use it in the program and publish it.
+You need a free GitHub account for all three.
+
+**What happens then:** the proposal goes through an automatic check and the maintainer accepts it, returns it or rejects it. **Nothing gets into the program without the maintainer's approval,** and only the maintainer
+releases a new version. By sending a proposal you agree that it is published under the same licence as the program.
 
 ## What helps the most
 - A place where you as a beginner wouldn't know what to do next, or where something would put you off.
@@ -46,3 +48,6 @@ sending a proposal you agree that the maintainer may use it in the program and p
 - **No personal data and nothing internal from companies,** not even in issues. Write examples in general terms.
 - **Make nothing up.** Every number and claim needs a source and a date.
 - **Write briefly and in ordinary words.**
+
+## Licence
+[GNU GPL 3.0](LICENSE), © 2026 pasafarik. You may use, copy and change the coach freely. If you pass a changed version on, pass on its source text too, under the same licence.

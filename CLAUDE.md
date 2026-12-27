@@ -31,7 +31,7 @@ A beginner with AI, on Windows or a Mac, the Pro plan, the Sonnet model, the Cla
 - When you change what happens when, change every place that speaks about it (`coach/CLAUDE.md`, `sessions.md`, the skill).
 
 ## How to proceed
-1. Work in a new branch, one thing = one proposal.
+1. Work in a new branch of the user's own copy (fork) of the project, one thing = one proposal.
 2. Change as little as possible and keep the style of the text around it.
 3. Run `python3 build.py --check`. It must end with "checks: all passed". If Python 3 or Node.js is missing, install nothing and say so in the proposal; the check runs on GitHub.
 4. Try out a larger change: `python3 build.py --no-video`, unpack a zip from `dist-test/` into an empty folder outside the project and open it in a new chat. There Claude behaves as the coach.
