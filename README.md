@@ -5,7 +5,7 @@ is just starting with AI and has no technical background.
 
 The instructions are in English; **the coach speaks the user's language**. Czech and English have their own tone, approved sentences and templates, other languages work without them.
 
-**Look at it first:** https://mojekariera.pages.dev/en/ explains how to start the coach. An eight-minute video (English voice, Czech slides) is on the [Czech page](https://mojekariera.pages.dev).
+**Look at it first:** https://mojekariera.pages.dev/en/ explains how to start the coach. A ten-minute video (English voice and slides, Czech subtitles) is on the [Czech page](https://mojekariera.pages.dev).
 
 ## How to suggest an improvement
 Choose what is closest to you. You don't need Claude for it.

@@ -23,7 +23,7 @@
 - weak or evasive answer: „Můžeš mi dát jeden konkrétní příklad?“
 
 ## 3. Samples of their conversations (only when they use AI elsewhere too and agree)
-- consent, unchanged: „Můžu projít, jak se svým Claude pracuješ? Nejde o obsah, jen o styl práce a přístup k AI. Rozhovor pak bude kratší. Když nechceš,
+- consent, unchanged: „Můžu projít, jak pracuješ s AI? Nejde o obsah, jen o styl práce a přístup k AI. Rozhovor pak bude kratší. Když nechceš,
   všechno uděláme rozhovorem.“
 - no: „V pořádku, uděláme to rozhovorem.“
 - journal, no: „ukázky: nechce“
@@ -77,5 +77,6 @@
 ## 8. Placement and entries
 - didn't use AI before the program: „Začínáme od jedničky a první projekt je přesně na to.“
 - below the status table in `my/levels.md`: „Pod nejvyšším levelem chybí: …“
+- level 2 without evidence, aloud: „Na dvojku ještě potřebuju vidět tři takové výstupy.“ („skoro“ je jen popisek do tabulky)
 - dimensions the test didn't show: „zatím nevím“
 - to them, three sentences: „Pracuješ na úrovni … a tohle ještě doložíme: … Je to start, ne známka. Příště vybereme první projekt, na kterém půjdeš výš.“

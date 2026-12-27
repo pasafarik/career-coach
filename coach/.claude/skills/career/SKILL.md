@@ -30,7 +30,7 @@ tasks overlap with AI, not job loss (ILO 2025; national studies: country file, `
 - **Own short chats "Job search · <topic>";** in them take only J topics. Learning has its own, "AI · <topic>"; how to create them is in the skill `start`, New
   chat (CLAUDE.md, At the start of every session).
 - **In phase 1, only this from this skill:** the return to the goal around day 30 (goal v2, CLAUDE.md, Week), publishing a finished project if they want, and
-  what they bring themselves (an interview invitation, a job ad that caught their eye). You push nothing else.
+  what they bring themselves (an interview invitation, a job ad that caught their eye, a CV they want now: `program/sessions.md`, When something happens in phase 1). You push nothing else.
 
 ## Modules
 | Topic | Module | You write to | How |

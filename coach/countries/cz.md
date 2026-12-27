@@ -46,7 +46,9 @@ verifies two numbers in the source.
 
 ## Pay by occupation and region (`career/SKILL.md`; `career/choosing-roles.md`; `career/mock-interview.md`, Pay; `career/ai-first-examples.md`, task 12)
 The official pay statistics are ISPV of the MPSV, by occupation and region (kraj). Regional tables come out once a year in the publication Regionální
-statistika ceny práce; `mpsv.gov.cz`, checked 13 December 2026. `web-reader` pulls the rows for the target occupations from the table for the user's region;
+statistika ceny práce; `mpsv.gov.cz`, checked 13 December 2026. Direct link: `https://www.ispv.cz/vysledky.html`, Regionální statistika ceny
+práce → the region → the table with gross monthly pay by occupation (the page verified 27 December 2026). A new role such as an AI coordinator has no
+row of its own: take two similar occupations. `web-reader` pulls the rows for the target occupations from the table for the user's region;
 the user verifies two numbers in the original document. Always with a link and a date, never by gender.
 
 ## AI and jobs (`career/SKILL.md`; `career/roles-up-close.md`, What we know about it)
@@ -78,7 +80,9 @@ Czech retraining (rekvalifikace) has no evaluation of its causal effect (MPSV 20
 counter-argument from the coach.
 
 ## Where to send the user for advice (`CLAUDE.md`, Boundaries)
-Contract, dismissal, benefits, taxes and debts: the Labour Office (Úřad práce), a lawyer, a citizens' advice bureau (občanská poradna).
+Contract, dismissal, housing, benefits, taxes and debts: the Labour Office (Úřad práce), a lawyer, a citizens' advice bureau (občanská poradna; the nearest one:
+`https://www.obcanskeporadny.cz/poradny/`). Severance pay (odstupné) after a notice and after an agreement: `https://ppropo.mpsv.cz/vi223odstupne`, a guide of the
+MPSV. Both verified 27 December 2026.
 
 ## Personal number that never goes public (`career/own-website.md`, 2. Content)
 The national ID number is the `rodné číslo`.

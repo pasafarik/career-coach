@@ -6,7 +6,7 @@ after the first projects, on which they get used to it.
 
 ## Backlog of problems → `my/projects/problems.md`
 Created in session 1 with the Write tool, filled throughout the program: whenever they say something cost them time, money or nerves, add a row (Edit right
-above the marker). Problems from a former job too, only without the employer's data.
+above the marker). Fill in only what they said; the rest is "not asked yet". Problems from a former job too, only without the employer's data.
 ```
 # Things I'm dealing with
 The coach adds a new row at the end of the table; status and "how far" are changed in the row.
@@ -32,7 +32,7 @@ Status: idea / chosen / done / paused (and why).
 |---|---|---|
 | Does it come back, or is it once but big? | otherwise the work doesn't pay off | do it straight away at level 3 and that's it |
 | Does it cost time, money or nerves now, and how much? | without a "before" there will be nothing to show in the portfolio | more of a hobby; fine if they enjoy it |
-| Can we get to the data? (a file, website, mail, appliance) | **try it right away:** open one statement, one page | another problem, or another source |
+| Can we get to the data? (a file, website, mail, appliance) Even when they do nothing? | **try it right away:** open one statement, one page | another problem, or another source; if they must paste it in by hand, say so: it can't alert them by itself, ceiling 6 |
 | Can they tell by themselves that the result is right? | otherwise they have no way to verify | no: medication, legal advice, a field they don't know |
 | What happens if AI gets it wrong? | money, health, other people's data | only as far as the user does the deciding |
 | Isn't there already a finished app for it? | honesty: building something you can get for small change makes sense only for the learning | tell them; they decide |
@@ -74,7 +74,8 @@ session 10.
 - Not every project has all the layers; when there are no data, do the layer on a made-up sample and say so.
 - In session 7 remind them of permissions (2 minutes): Claude asks before it runs a command, opens a website or touches anything outside the `my/` folder;
   always read what is about to happen, and if they don't understand, ask you; never "allow all" blindly.
-- At the end of every session: "What surprised you today?" and, after the answer, "What would you try by yourself now?" What you observe (how they write a
+- At the end of every session: "What surprised you today?" and, after the answer, "What would you try by yourself now?" Offer the answer as their own small step until next time (`my/plan.md`).
+  What you observe (how they write a
   brief, whether they send the result back, whether they verify) goes to `my/hypotheses.md`.
 - If they want, turn the project into a portfolio case (`my/portfolio/_case-template.md`).
 

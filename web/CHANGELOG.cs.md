@@ -1,5 +1,14 @@
 # Co je nového
 
+## 0.3.1 (prosinec 2026)
+- **V poznámkách máš jen to, co opravdu zaznělo.** Kouč porovná každou citaci, datum i závazek s rozhovorem a zapíše i to, co odmítneš.
+- Když se v plánu něco změní, upraví jen to, co musí.
+- Než dá tvůj přehled na soukromou stránku, zeptá se.
+- Na obavu, stud nebo zklamání nejdřív zareaguje lidsky, pak teprve pokračuje.
+- Instalace zmiňuje okno „Trust this workspace?“.
+- Životopis ti napíše, kdykoli si řekneš, a rovnou dodá, co chce opravdu dobrá práce navíc: zkušenosti s AI a portfolio.
+- U levelů je jasné, co se počítá jako důkaz, i když svoje konverzace ukazovat nechceš.
+
 ## 0.3.0 (prosinec 2026)
 - **Kouč umí i anglicky.** Česky mluví dál jako dřív a domluví se i dalšími jazyky.
 - **Úřady, pracovní portály, zákony a krizové linky** má zvlášť pro každou zemi, zatím pro Česko.

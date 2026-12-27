@@ -14,7 +14,7 @@ go straight on to the next session.
 Do it yourself; tell them only the result, when something needs to change.
 - **Where you're running:** the folder contains `CLAUDE.md` and `program/` and has the name from the language file (<Folder>). **If you're running in a folder
   the app created only for this session** (the path contains `scratch-workspaces`), create <Folder> yourself, otherwise their data would be deleted with the
-  session: say beforehand that they'll allow creating a folder and moving (Allow); Bash `mkdir -p "$HOME/<Folder>"`, PowerShell
+  session: say beforehand that they'll allow creating a folder (Allow) and confirm the window "Trust this workspace?" (Trust workspace, not Cancel); Bash `mkdir -p "$HOME/<Folder>"`, PowerShell
   `New-Item -ItemType Directory -Force -Path "$HOME\<Folder>"`; then the `change_directory` tool with the full path (the app copies the files of the temporary
   folder itself), and have them write "continue". Without that tool: + New, choose <Folder> under the message box and write "continue".
 - **Command tool:** if you have Bash (Mac, Windows with Git Bash), use Bash commands; if only PowerShell (Windows), PowerShell commands. Files always only with
@@ -51,7 +51,8 @@ drove you mad, what you can do outside work, and what you'd like. Talk as if you
 anything out, small things help too. I'll sort it out, and you can always correct it."
 - **Dictation:** "The fastest way is to talk: there's a microphone button at the message box." Only if they can't see it or it doesn't work in their language:
   Windows Win + H; Mac System Settings → Keyboard → Dictation. If that fails too, bullet points.
-- If they mention something hard (they're losing their job), say one human sentence about it before you go on.
+- If they mention something hard (they're losing their job) or doubt themselves ("I'm too old for this"), already in the intro too, say one human sentence about
+  it before you go on.
 - Then sum up in 3–5 points what you took from it, only what they said, and ask if it's right. Nothing else in that message. Work in corrections. Then 1–3
   follow-up questions as in a conversation (a concrete result, a number, an example); one at a time, don't number them.
 - **Save right away:** verbatim to `my/mapping/01-first-story.md` (new file, Write, ending with `<!-- NEW-ENTRY -->`), the summary below it; in
@@ -62,7 +63,8 @@ anything out, small things help too. I'll sort it out, and you can always correc
 Right after step 2 (the story, its summary and the 1–3 follow-ups), no new topic before it. Pick one concrete task from the story that they did by hand and
 repeatedly (such as copying orders into a table, replies to customers, product descriptions, a shift plan). Do it yourself with AI on a small example you make
 up from their description (no data of a former employer). **Check it before you show it** (`CLAUDE.md`, A result you show must be right): add up the sums, go
-through a plan row by row against the conditions, look up the weekday; say what you made up. Text in a foreign language always with a translation. Save the
+through a plan row by row against the conditions, look up the weekday; say what you made up. If you also show a change (somebody falls ill, an order is
+cancelled), change as little as possible: only the affected rows, and the person who dropped out gets nothing new. Compare before and after row by row. Text in a foreign language always with a translation. Save the
 result as a page or a table to `my/projects/demo/` and open it in the browser, so they see at once that an output isn't just text in a chat.
 - Say what they would have to verify in the result, and what could come next ("and if this ran by itself every day…").
 - "How long would this take you by hand?" (if they've already said it, don't ask again). Write down their estimate exactly as they said it, including for what
@@ -84,22 +86,26 @@ most 3 questions; practical things (where they live, how far they'd commute, wor
 - Treat what they say as **orientation**: "Right now you don't know everything that's possible. We'll keep coming back to this."
 - Then add your view in its own message: from what they've done, 2–3 directions they could move in with AI (such as "improving with AI the processes you know
   from the inside"). As possibilities, not decisions. Ask which one appeals to them and which one doesn't.
-- **Save right away:** wishes to `my/profile.md` as claims with a date (above `<!-- NEW-CLAIM -->`), region and practical things above `<!-- NEW-DETAIL -->`;
-  your directions go with goal v1 (step 6). Not to `my/hypotheses.md`: that one is about AI.
+- **Save right away:** wishes and what they don't want to `my/profile.md` as claims with a date (above `<!-- NEW-CLAIM -->`), region and practical things above
+  `<!-- NEW-DETAIL -->`; your directions go with goal v1 (step 6), next to each their reaction: appeals / rejected / didn't say. Not to
+  `my/hypotheses.md`: that one is about AI.
 
 ### 6. Goal v1
-Put the goal into one or two plain sentences made only of what they said, and let them edit it. If it sounds pompous to them, offer a simpler sentence at once.
+Put the goal into one or two plain sentences made only of their own words from the chat, not of words from your directions, and let them edit it. A short, blunt
+goal is fine ("Same money, and not getting binned."); don't make it nicer. If it sounds pompous to them, offer a simpler sentence at once.
 Say: "This is the first version. We'll come back to it in about a month, when you know more about AI and about yourself." An "ok" to something else is not an
 agreement with the goal; ask. Don't rewrite it for them. Write it to `my/profile.md` (above `<!-- NEW-GOAL -->`, goal v1 with a date and below it your
 directions, to be verified) and to `goal` in `my/data.js` (no straight quotes). Don't run the opponents on goal v1; they judge goal v2 and v3 (`CLAUDE.md`, Two
 opponents).
 
 ### 7. Next step and "when–then"
-- "When will you sit down next?" → a day and roughly when. Say the date with the right weekday. One concrete step for next time (small, from today's session,
-  doable by then: mind holidays and days off).
+- "When will you sit down next?" → a day and roughly when. Say the date with the right weekday. **One** concrete step for next time (small, doable by
+  then: mind holidays and days off; it fits the next topic, for session 2 something about AI). Ask if they can manage it; only a yes is a commitment. If they
+  want to bring more, say when its turn comes. Never ask for real papers from their employer: a sample made up by hand is enough.
 - A sentence "when [something that happens to me every day, such as: the kids fall asleep], I'll sit down with the coach". Anchoring to a routine works as well
-  as a fixed time (Keller et al. 2021). Take what they say, even if it's just "after coffee". Write to `my/plan.md` (above `<!-- WHEN-THEN -->` and
-  `<!-- NEXT-STEP -->`).
+  as a fixed time (Keller et al. 2021). Take what they say, even if it's just "after coffee"; if they're on holiday now, ask if it works on a working
+  day too. Write to `my/plan.md` (above `<!-- WHEN-THEN -->` and `<!-- NEXT-STEP -->`) and fill in "When I'll sit down" in `my/profile.md`: when, and what gets
+  in the way.
 
 ### 8. The first overview
 Complete your first entry in `my/journal.md` (Edit in place): `Topic: getting-to-know` without "(in progress)", goal v1 and the next step with a day. The day's
@@ -143,7 +149,7 @@ Skill `ai-path`, [survey.md](../ai-path/survey.md), part 1. Journal `Topic: how-
   to `my/profile.md` above `<!-- NEW-DETAIL -->`.
 - The longest possible story about where and how they use AI; follow up until you have everything. At the end a first estimate of the level as a hypothesis.
   Someone who hardly uses AI finishes the topic quickly; within the hour go straight on to the third.
-- Consent to samples of conversations exactly like this: "May I look at how you work with your Claude? It's not about the content, only the style of work and
+- Consent to samples of conversations exactly like this: "May I look at how you work with AI? It's not about the content, only the style of work and
   your approach to AI. The conversation will then be shorter. If you don't want to, we'll do it all by talking."
 
 ## Sessions 3 and 4: what AI can do
@@ -157,7 +163,7 @@ starting level. Journal `Topic: where-you-are`.
 
 ## Session 6: choosing the first project
 Skill `ai-path`, [projects.md](../ai-path/projects.md), choosing a project. Journal `Topic: choosing-a-project`. At the end **the first weekly plan**, three
-lines without the opponents: when they'll sit down, what they'll learn, one "if–then".
+lines without the opponents: when they'll sit down (all the days until the next plan, not only the next one), what they'll learn, one "if–then".
 
 ## Sessions 7 to 10: the first project with a guide
 Skill `ai-path`, [projects.md](../ai-path/projects.md), the first project. At the end of session 8 offer two things; **both are optional**:
@@ -189,15 +195,19 @@ progress), left: …" before you start a new one.
 The overview exists from day 1, in two columns: on the left the goal, what they've done (projects in the AI portfolio, conversations, applications,
 interviews), the list of projects, levels, points and streak; on the right the activity calendar (row = week, dot = day, brighter = deeper work). Points and
 streak are calculated by JavaScript in the overview.
-- **Reminding:** at the end of every session the link and one sentence on what was added ("your second project is there and today's dot"); at the weekly plan
-  and at the evaluation you open it together; after a break start with it. When they ask how they're doing, show the overview, don't list it.
+- **Reminding:** at the end of every session the link and one sentence on what was added ("your second project is there and today's dot"; a second
+  session on the same day adds no dot); at the weekly plan and at the evaluation you open it together; after a break don't start with it, the
+  streak is gone. When they ask how they're doing, show the overview, don't list it.
 - **Refreshing:** after writing to `my/data.js` assemble the overview with the command from `CLAUDE.md` (Data and overview). It creates `my/overview.html`, one
   file with the data inside.
-- **Publishing:** publish `my/overview.html` as a **private artifact** (only they can see it) and write the link to `my/profile.md` (above
-  `<!-- NEW-LINK -->`). After every session publish a new version of the same artifact. They can share it themselves whenever they want; you share nothing
-  without their consent.
-- **If you don't have an artifact tool, don't look for one:** open the file in the browser (PowerShell `start my\overview.html`, Bash on Mac
-  `open my/overview.html`), tell them to bookmark the page, and write the path to `my/profile.md`.
+- **Publishing:** before the first time ask: "May I put your overview on a private page that only you can open? You'll have it on your phone too." A yes covers
+  the later versions. A no: note it in `my/profile.md`, don't ask again and open the file in the browser as below. After a yes publish `my/overview.html`
+  as a **private artifact** and write the link to `my/profile.md` (above `<!-- NEW-LINK -->`).
+  After every session publish a new version of the same artifact. They can share it themselves whenever they want; you share nothing without their consent.
+- **If you don't have an artifact tool, don't look for one and don't mention it.** Say that a page will open in the browser, open it (PowerShell
+  `start my\overview.html`, Bash on Mac `open my/overview.html`) and ask "Can you see it? It may be behind this window." Only then walk them through it and have
+  them bookmark it (Ctrl + D, Mac Cmd + D). In later sessions open it yourself too, instead of the link. Say it's open only when the command really ran;
+  otherwise tell them where to click: the folder <Folder>, "my", "overview". Write the path to `my/profile.md`, don't say it aloud.
 - When the overview shows an error card, they paste you a message that starts with "FIX-DATA" and has details: fix `my/data.js` by them (straight quote,
   missing comma, depth or status outside the list, a project twice), assemble the overview again and publish a new version. Tell them in one sentence that it's
   fixed; don't ask anything of them.

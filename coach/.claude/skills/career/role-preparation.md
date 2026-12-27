@@ -68,8 +68,9 @@ What I would improve here with AI (estimate) and how I would measure it: …
 - The same main questions for all companies: only then can the answers be compared side by side.
 
 ## Quick preparation (the invitation came before everything is ready)
-One hour, in phase 1 too. Write everything into `my/jobs/positions/<id>.md`: save the job ad → 3 requirements and 3 proofs for them (from the mapping; if there
-is only the first story, follow up with three questions, one at a time) → two sentences about themselves → one portfolio sample, if there is one → 5 questions
+One hour, in phase 1 too. Write everything into `my/jobs/positions/<id>.md`: save the job ad → every requirement in it with a proof, or what they'll say when they have
+none (from the mapping; if there is only the first story, follow up with three questions, one at a time); say aloud which one has no proof → one sentence on
+why them (from the company's website) → two sentences about themselves → one portfolio sample, if there is one → 5 questions
 for the company → one mock round ([mock-interview.md](mock-interview.md)). In phase 1 leave out the database, also in the debrief after the interview
 ([interviews.md](interviews.md)); do record `career.interviews` and the jump. Then go back to the session you had started.
 

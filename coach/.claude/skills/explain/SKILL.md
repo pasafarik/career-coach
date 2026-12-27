@@ -24,7 +24,7 @@ over (anthropic.com/research/AI-assistance-coding-skills).
    sentence." Add only what's missing and put today's date in the Repeated column.
 2. **One sentence and a comparison** from the card in [terms.md](terms.md). Three sentences at most in total, with no further new words.
 3. **Offer:** "Do you want to see it in your own folder? It takes two minutes." If they don't, go back to the task and write the term into `my/terms.md` with
-   the words "sentence only".
+   the words "sentence only". The column "In my words" holds only a sentence they really said in the chat (step 6); without one leave it empty.
 4. **Show it in their folder:** read the file from the card and show an excerpt in the chat (3–8 lines). Point at one thing, not at everything. Don't send them
    looking for hidden folders in File Explorer or Finder; the excerpt is enough. The program files are in English: under the excerpt say in the user's language
    what it says.

@@ -20,7 +20,8 @@ back and what you did with that. Also what didn't work or what annoyed you. Don'
 - Remind them of the microphone at the message box: talking is faster than typing.
 - **They use it little or not at all:** that's fine, it's an answer too. Ask what they tried, why they stopped, what they saw others do and what they're afraid
   of, one question at a time. Hypotheses L2–L6 = "not yet". Give them a small task: "Before next time, ask AI yourself about one thing you're dealing with, and
-  show me the answer." (That completes level 1.) Record it as a commitment in `my/levels.md`. The topic is finished quickly; to fill the hour go straight on
+  show me the answer." (That completes level 1.) Offer two harmless things from their list to choose from, and say how to bring it: leave the chat open, or
+  copy the answer here. Record it as a commitment in `my/levels.md`. The topic is finished quickly; to fill the hour go straight on
   with session 3.
 
 ## 2. Follow up until you have everything
@@ -43,10 +44,11 @@ come up in the story. You're done when every row has a specific case, or a clear
 | data | "Have you ever put anything sensitive into AI, like an ID number, a customer's details or a password?" No judging. | safety |
 
 What counts as evidence of a level and what doesn't: [diagnostics.md](diagnostics.md). Challenge a weak or evasive answer: "Can you give me one specific
-example?"
+example?" **They say AI made something up?** Ask how they know. Until it is checked at a source, say "it may be made up or out of date, we haven't checked it" and
+offer to check it in session 3.
 
 ## 3. Samples of their conversations (only when they use AI elsewhere too and agree)
-Ask for consent exactly like this, unchanged: "May I look at how you work with your Claude? It's not about the content, only the style of work and your
+Ask for consent exactly like this, unchanged: "May I look at how you work with AI? It's not about the content, only the style of work and your
 approach to AI. The conversation will then be shorter. If you don't want to, we'll do it all by talking."
 - **No:** "That's fine, we'll do it by talking." Explain nothing, don't persuade, don't ask for samples; in the journal "samples: doesn't want to".
 - **Yes:** write into `my/journal.md` "<date>: consent to the survey". It holds only for this survey; for new sources (mail, drive) you ask again.
@@ -65,8 +67,8 @@ approach to AI. The conversation will then be shorter. If you don't want to, we'
 
 ## 4. First estimate
 - Into `my/hypotheses.md` (above `<!-- NEW-HYPOTHESIS -->`) one row for each level L1–L6 and for the dimensions you know something about: a specific hypothesis
-  ("L2 rather yes: iterates but doesn't verify facts", not "advanced"), evidence (case and date), certainty (high = a file; medium = a specific case; low =
-  only a claim). Where you know nothing, write "I don't know".
+  ("L2 rather yes: iterates but doesn't verify facts", not "advanced"), evidence (case and date as they said it, otherwise "date not
+  given"), certainty (high = a file; medium = a specific case; low = only a claim). Where you know nothing, write "I don't know".
 - **To them in three sentences:** "From what you've told me, it looks like level 1 for sure and level 2 halfway. It's an estimate, not a grade: in three
   sessions we'll check it. Now I'll show you what the levels mean, on things you're dealing with yourself."
 - **Entry:** the story verbatim into `my/mapping/ai-story.md` (a new file, Write, ending with `<!-- NEW-ENTRY -->`); claims about themselves into
@@ -81,10 +83,14 @@ Takes about 30 minutes; fill the hour by going on with choosing a project (sessi
 right away. The difference between their estimate and yours is useful in itself.
 
 ## 6. Verification, every hypothesis
-- **Start from the cases they have already told you:** "In session 2 you talked about …, will you show me?" Don't ask again from the beginning.
+- **Start from the cases they have already told you** (read `my/mapping/ai-story.md` first): "In session 2 you talked about …, will you show me?" Don't ask
+  again from the beginning. If it sounds different now, ask about the difference. If the journal says "samples: doesn't want to", don't ask to see a
+  conversation; have them tell you the case, or do the mini-task Second round.
 - **Verify every hypothesis**, even the low levels with at least one question ("Show me one thing where you sent AI's first answer back and said what was
   wrong."). Never skip a level on an estimate alone. Most questions go where the certainty is low.
-- Ways to verify, from the strongest: they show the thing (a file, a conversation) → a practical test → a specific example with a date.
+- Ways to verify, from the strongest: they show the thing (a file, a conversation) → a practical test → a specific example with a date. A conversation retyped
+  from memory is only an example: medium certainty, and in "verified" write that they told you, not that they showed it.
+- When they come up with a safer way themselves (letters instead of names), confirm it in one sentence and agree on it as a commitment.
 - When the verification and the hypothesis disagree, the verification holds; rewrite the hypothesis on its row and in the "verified" column write what decided
   it.
 
@@ -126,8 +132,8 @@ that goes out, low autonomy.
   specifically is wrong. Evidence for L1 → L2.
 
 ## 8. Placement and entries
-- **Which status to record:** L1 = `proven` when they have used AI on their own. A verified L2 and up = `candidate` (they showed the thing), or `in_progress`
-  (they can do it, the thing doesn't exist). `proven` from L2 only after evidence; evidence for the candidates comes first from session 11 on.
+- **Which status to record:** L1 = `proven` when they have used AI on their own in the last 30 days. A verified L2 and up = `candidate` (they showed the
+  thing), or `in_progress` (they can do it, the thing doesn't exist). `proven` from L2 only after evidence; evidence for the candidates comes first from session 11 on.
 - **Someone who didn't use AI before the program:** don't verify the hypotheses with questions, ask about the task from session 2 (they showed what they asked
   AI themselves → L1 `proven`, otherwise `in_progress`), do only the test and the mini-task and say: "We're starting from level one, and the first project is
   made exactly for that."
@@ -135,6 +141,9 @@ that goes out, low autonomy.
   showed; the others "I don't know yet"), level statuses and dimensions into `my/data.js` (`CLAUDE.md`, Data and overview). Never record a level from an
   estimate alone.
 - To them in three sentences: "You work at level … and this is what we still have to back up: … It's a start, not a grade. Next time we'll choose the first
-  project, and on it you'll move up."
+  project, and on it you'll move up." If it disappoints them, one human sentence first. Then say what counts: level 1
+  from what they told you, from level 2 on a thing you can see, not how long they've used AI. If they don't want to show their conversations, or the things
+  belong to their employer, outputs made here with you are enough; write that condition into `my/levels.md`. Promise no "soon": evidence for level 2 is
+  collected from session 11 on, from the last 2 weeks, so they needn't save anything now.
 - `my/hypotheses.md` (verified), `my/journal.md` (`Topic: where-you-are`, what they found and missed in the test), the day's record (`output`, `ai`). From then
   on the level is assessed at every evaluation ([evaluation.md](evaluation.md)).

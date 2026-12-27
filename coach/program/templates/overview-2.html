@@ -48,7 +48,7 @@ function compute(data, todayIso) {
 const TEXTS = {
   en: {
     locale: "en-GB", title: "Your overview", day: "Day", goal: "Your goal, in your words", noGoal: "We'll add the goal in the first session.",
-    portfolioProjects: "projects in the portfolio", conversations: "conversations with people from companies", applications: "applications running", interviews: "interviews", provenLevel: "proven level", programDay: "day of the program",
+    portfolio: "AI portfolio", portfolioProjects: "projects in the portfolio", conversations: "conversations with people from companies", applications: "applications running", interviews: "interviews", provenLevel: "proven level", programDay: "day of the program",
     noProjects: "No project yet. Every project of yours with AI will appear here, even an unfinished one.", noName: "no name", level: "level", aimsAt: "aims at",
     workWithAi: "Working with AI: level {n} of 12", workWithAiNone: "Working with AI: we'll find your level together",
     legend: "Full dot = proven · outline = almost there, evidence missing · dim = in progress",
@@ -66,7 +66,7 @@ const TEXTS = {
   },
   cs: {
     locale: "cs-CZ", title: "Tvůj přehled", day: "Den", goal: "Cíl tvými slovy", noGoal: "Cíl doplníme v prvním sezení.",
-    portfolioProjects: "projekty v portfoliu", conversations: "rozhovory s lidmi z firem", applications: "přihlášky v běhu", interviews: "pohovory", provenLevel: "prokázaný level", programDay: "den programu",
+    portfolio: "AI portfolio", portfolioProjects: "projekty v portfoliu", conversations: "rozhovory s lidmi z firem", applications: "přihlášky v běhu", interviews: "pohovory", provenLevel: "prokázaný level", programDay: "den programu",
     noProjects: "Zatím žádný projekt. Každý tvůj projekt s AI sem přibude, i rozpracovaný.", noName: "bez názvu", level: "level", aimsAt: "míří na",
     workWithAi: "Práce s AI: level {n} z 12", workWithAiNone: "Práce s AI: level zjistíme spolu",
     legend: "Plná tečka = prokázáno · obrys = skoro, chybí důkaz · tlumená = rozpracováno",
@@ -158,7 +158,7 @@ if (typeof document !== "undefined" && typeof DATA === "undefined") {
     ? [[t.portfolioProjects, finished], [t.conversations, career.conversations || 0], [t.applications, career.applications || 0], [t.interviews, career.interviews || 0]]
     : [[t.portfolioProjects, finished], [t.provenLevel, highest || "–"], [t.programDay, day]]));
 
-  const cPort = card("AI portfolio");
+  const cPort = card(t.portfolio);
   if (!projects.length) cPort.append(el("p", "small", t.noProjects));
   projects.forEach((p) => {
     const r = el("div", "project");
@@ -174,7 +174,7 @@ if (typeof document !== "undefined" && typeof DATA === "undefined") {
   for (let n = 1; n <= 12; n++) {
     const status = (levels[n] || {}).status;
     const d = el("div", status || "");
-    d.title = "Level " + n + " · " + t.levels[n - 1] + (status ? " · " + (t.levelStatus[status] || status) : "");
+    d.title = t.level + " " + n + " · " + t.levels[n - 1] + (status ? " · " + (t.levelStatus[status] || status) : "");
     d.append(el("b", "", String(n)), el("i"), el("span", "", t.levels[n - 1]));
     list.append(d);
   }

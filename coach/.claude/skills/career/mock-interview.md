@@ -16,7 +16,8 @@ answers. Tell them that in one sentence. This is an exception: everywhere else i
 ## Questions (the whole round)
 1. "Tell me about yourself." (2 minutes at most)
 2. "Why are you leaving?" or "Why us?"
-3. and 4. Two questions from the requirements in the job ad ("The ad asks for [requirement]. Where have you done that?")
+3. and 4. Two questions from the requirements in the job ad ("The ad asks for [requirement]. Where have you done that?"); if `my/profile.md` has an open doubt ("What
+   contradicts them"), one of them is about it
 5. A question about AI: "How would you bring AI into [process from the job ad or company card] here, and how would you know it helped?"
 6. A portfolio case: "Tell me about a project you're proud of: the problem, what you did, how you checked the result and what it brought."
 

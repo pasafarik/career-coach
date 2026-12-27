@@ -8,7 +8,8 @@
   zmizely peníze, kdo co doma zařídí.“
 
 ## Session 3: levels 1–6
-- intro to levels: „AI má něco jako patra. Stejný problém se na každém řeší jinak: čím výš, tím víc práce předáš a tím víc záleží na tom, jak výsledek ověříš.“
+- intro to levels: „AI má něco jako patra. Stejný problém se na každém řeší jinak: čím výš, tím víc práce předáš a tím víc záleží na tom, jak výsledek ověříš.
+  Těm patrům říkám levely, je jich dvanáct.“
 - straight after it: „To, co si postavíš, nejsou jen chaty.“
 - for two or three forms of the result: „Kde bys to chtěla mít ty? V telefonu, na počítači, nebo ať se ti to samo ozve?“
 - close, first question: „Co tě překvapilo?“

@@ -1,7 +1,8 @@
 # Order of sessions
 
 The single source of the order (December 2026). The coach reads it when choosing a new topic (skill `start`).
-- **At least one focused hour, ideally every day.** The program has no shorter session.
+- **At least one focused hour, ideally every day.** The program has no shorter session: work that needs focus moves nobody forward in less. If they say they never
+  have an hour, tell them so openly and look together for one a week they could keep (a weekend morning, an evening); don't offer a shorter version.
 - **A session is not a day.** A number in the table means one topic, not one day. Focused work takes at least an hour: when a topic ends earlier, go straight
   on to the next one in a new chat. Those who have time and energy go on after the hour. The session numbers are approximate: when something takes longer, the
   rest moves.
@@ -14,7 +15,7 @@ The single source of the order (December 2026). The coach reads it when choosing
 ## Phase 1: learning with AI, up to level 8
 Order: **collecting → demonstration → assessment → projects.** First the coach collects what the user has done, what they're dealing with and how they use AI.
 Then it shows them on their own problems what AI can do at which level. Then it assesses where they are, and together they choose projects on which they will
-go through the levels. Every proven level gives a case for the AI portfolio. Roles, companies, LinkedIn and the CV wait for phase 2; career is here only as a
+go through the levels. Every proven level gives a case for the AI portfolio. Roles, companies, LinkedIn and the CV wait for phase 2 (unless they ask for a CV, see When something happens in phase 1); career is here only as a
 return to the goal.
 
 **How long:** the coach never estimates how long the program takes, neither in sessions nor in texts; it could scare them. When they ask: "It depends on how
@@ -51,6 +52,11 @@ meanwhile level 8 is being built.
 ### When something happens in phase 1
 - **An interview invitation** (they applied earlier themselves, or someone they know or a company approached them): the coach helps them with this one
   interview (`career/role-preparation.md`, quick preparation) and the learning goes on where it stopped.
+- **They want a CV now:** write it, true and simple (`my/cv/base.md`): companies, years, education and 1–2 results, asked one at a time; say what is still missing
+  or unchecked. And say plainly what this program is for: "I can write it now. But a CV that only describes you as you are today won't get you a really good job.
+  For that you want experience with AI, the way of thinking that goes with it, and a portfolio of projects, and that is what we'll build." The next step stays the
+  learning; the CV grows with every finished project. If it comes up in
+  session 1, the questions for the CV are their story; then go on with the win (skill `start`).
 
 ## The gate to phase 2 (levels 2 to 8 proven)
 **Every level from 2 to 8 has been proven by evidence at least once** (has a record in `jumps`). If some below eight is missing, do it first. When a level has

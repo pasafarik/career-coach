@@ -7,7 +7,7 @@
   "sentence": "Nainstaluj mi kariérního kouče. Než něco spustíš, řekni mi, že se Claude zeptá na povolení a že mám kliknout Allow. Pak stáhni soubor {BASE_URL}/install.md do téhle složky příkazem (ve Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; na Macu: curl -fsSL -o install.md {BASE_URL}/install.md), ne nástrojem na čtení webu. Přečti ho celý a postupuj přesně podle něj.",
   "install": {
    "L_WRONG_PLACE": "Kouč běží jen v aplikaci Claude v záložce **Code** na tvém počítači. Nahoře klikni na záložku Code, pak na + New a vlož tam stejnou větu znovu.",
-   "L_CREATE_FOLDER": "Založím ti složku Kariera ve tvé domovské složce a přesunu se do ní. Claude se zeptá na povolení vytvořit složku a pak na přesun; obojí povol (Allow).",
+   "L_CREATE_FOLDER": "Založím ti složku Kariera ve tvé domovské složce a přesunu se do ní. Claude se zeptá na povolení složku vytvořit, klikni na Allow. Pak se objeví okno „Trust this workspace?“ (věříš téhle složce?), tam klikni na **Trust workspace**, ne na Cancel.",
    "L_CONTINUE": "Až přesun potvrdíš, napiš ‚pokračuj‘.",
    "L_PICK_FOLDER": "Klikni na + New, pod polem na zprávu vyber složku Kariera (je ve tvé domovské složce) a vlož větu z webu znovu.",
    "L_ALREADY": "Kouče už máš, jdeme dál.",
@@ -26,7 +26,7 @@
    "steps": [
     "Otevři aplikaci <strong>Claude</strong> na počítači a nahoře klikni na záložku <strong>Code</strong>.",
     "Klikni na <strong>+ New</strong>. Napoprvé složku nevybírej, kouč ti ji založí sám.",
-    "Zkopíruj tuhle větu, vlož ji do pole na zprávu a odešli. Když se Claude zeptá na povolení, klikni <strong>Allow</strong>. Kouč založí složku <strong>Kariera</strong> a dál tě vede."
+    "Zkopíruj tuhle větu, vlož ji do pole na zprávu a odešli. Když se Claude zeptá na povolení, klikni <strong>Allow</strong>. Kouč založí složku <strong>Kariera</strong>; v okně „Trust this workspace?“ klikni <strong>Trust workspace</strong>. Dál tě vede on."
    ],
    "copy": "Zkopírovat větu",
    "copied": "Zkopírováno",
@@ -54,7 +54,7 @@
   "sentence": "Install the career coach. Before you run anything, tell me that Claude will ask for permission and that I should click Allow. Then download the file {BASE_URL}/install.md into this folder with a command (on Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; on a Mac: curl -fsSL -o install.md {BASE_URL}/install.md), not with a tool for reading the web. Read all of it and follow it exactly.",
   "install": {
    "L_WRONG_PLACE": "The coach runs only in the Claude app, in the **Code** tab on your computer. Click Code at the top, then + New, and paste the same sentence there again.",
-   "L_CREATE_FOLDER": "I'll create a folder called Career in your home folder and move there. Claude will ask for permission to create the folder and then to move; allow both (Allow).",
+   "L_CREATE_FOLDER": "I'll create a folder called Career in your home folder and move there. Claude will ask for permission to create the folder, click Allow. Then a window \"Trust this workspace?\" appears; click **Trust workspace** in it, not Cancel.",
    "L_CONTINUE": "Once you've confirmed the move, write 'continue'.",
    "L_PICK_FOLDER": "Click + New, choose the folder Career under the message box (it's in your home folder) and paste the sentence from the website again.",
    "L_ALREADY": "You already have the coach, let's go on.",
@@ -73,7 +73,7 @@
    "steps": [
     "Open the <strong>Claude</strong> app on your computer and click the <strong>Code</strong> tab at the top.",
     "Click <strong>+ New</strong>. Don't choose a folder the first time, the coach will create it for you.",
-    "Copy this sentence, paste it into the message box and send it. When Claude asks for permission, click <strong>Allow</strong>. The coach creates the folder <strong>Career</strong> and leads you from there."
+    "Copy this sentence, paste it into the message box and send it. When Claude asks for permission, click <strong>Allow</strong>. The coach creates the folder <strong>Career</strong>; in the window \"Trust this workspace?\" click <strong>Trust workspace</strong>. It leads you from there."
    ],
    "copy": "Copy the sentence",
    "copied": "Copied",

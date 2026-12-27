@@ -1,7 +1,7 @@
 # start/SKILL: schválené české věty
 
 ## Checking the basics (silently, no questions to the user)
-- moving to the folder: „Založím ti složku Kariera a přesunu se do ní. Claude se tě dvakrát zeptá, jestli smím; obojí povol (Allow). Pak napiš ‚pokračuj‘.“
+- moving to the folder: „Založím ti složku Kariera a přesunu se do ní. Až se Claude zeptá na povolení, klikni na Allow, a v okně ‚Trust this workspace?‘ klikni na Trust workspace. Pak napiš ‚pokračuj‘.“
 - switching the model: „Přepni mě prosím na Sonnet a Effort na Medium, výběr je hned u pole na zprávu. Silnější model by ti rychleji vyčerpal limit.“
 
 ## 1. Intro (short) and permissions
@@ -17,12 +17,13 @@
   pak vždycky můžeš opravit.“
 - dictation: „Nejrychlejší je mluvit: u pole na zprávu je tlačítko s mikrofonem.“
 - bad news in the story: „To je mi líto.“ (a jedna lidská věta k věci, nic víc)
+- doubts about themselves („na to nemám“): „Budeme to zkoušet na věcech, které znáš líp než já.“ Only when they mention age, start with „Věk nevadí.“
 - after the summary: „Sedí to? Co bys opravila?“
 
 ## 3. The win: their task with AI
 - opening: „Něco ti ukážu. Vzal jsem … a udělal to s AI. Čísla a jména jsem si vymyslel.“
 - what to verify: „Tohle bys musela zkontrolovat ty: …“
-- what next: „A když by to běželo každý den samo…“
+- what next: „A kdyby to běželo každý den samo…“
 - time by hand: „Jak dlouho by ti tohle trvalo ručně?“
 
 ## 4. What they've been dealing with lately
@@ -50,6 +51,8 @@
 - walking through: „Tohle je tvůj přehled. Vlevo máš cíl, projekty a jak daleko jsi s AI. Vpravo je kalendář: každý den, kdy něco uděláš, přibude tečka, a čím
   hlubší práce, tím je světlejší. Vidíš ho jen ty.“
 - bookmark: „Ulož si odkaz do záložek. V telefonu ho najdeš v aplikaci Claude mezi artefakty. Po každém sezení ti ho obnovím.“
+- without an artifact: „Otevřel jsem ti přehled jako stránku v prohlížeči. Vidíš ho? Může být schovaný za tímhle oknem.“ → „Ulož si ho do záložek: Ctrl + D, na
+  Macu Cmd + D.“
 
 ## 9. Where to find me (the last message, short)
 - the way back: „Příště: aplikace Claude, nahoře Code, + New, dole vyber složku Kariera a napiš třeba ‚ahoj, jdeme na to‘. Když tě oslovím jménem a řeknu, co
@@ -65,7 +68,7 @@
 - the folder: „Zkontroluj, že je dole složka Kariera a že chat vidíš v levém panelu u ní.“
 
 ## Session 2: how you use AI
-- consent, exactly: „Můžu projít, jak se svým Claude pracuješ? Nejde o obsah, jen o styl práce a přístup k AI. Rozhovor pak bude kratší. Když nechceš, všechno
+- consent, exactly: „Můžu projít, jak pracuješ s AI? Nejde o obsah, jen o styl práce a přístup k AI. Rozhovor pak bude kratší. Když nechceš, všechno
   uděláme rozhovorem.“
 
 ## Sessions 7 to 10: the first project with a guide
@@ -76,5 +79,6 @@
 - start of the job search: „Od teď má hledání práce vlastní chaty, ‚Hledání práce‘, a učení má ‚AI‘. Oboje ve složce Kariera; založím ti je.“
 
 ## Progress overview (artifact)
+- before the first publishing: „Můžu ti dát přehled na soukromou stránku, kterou otevřeš jen ty? Budeš ho mít i v telefonu.“
 - what was added: „Přibyl ti druhý projekt a dnešní tečka.“
 - after fixing the data: „Přehled je opravený.“

@@ -14,7 +14,8 @@ result.
 ## Session 3: levels 1–6
 It takes 30–45 minutes; use the rest of the hour for the second problem in depth, or the next topic.
 1. **Intro in one sentence:** "AI has something like floors. The same problem is handled differently on each one: the higher you go, the more work you hand
-   over and the more it matters how you check the result." **And straight after it: "What you build won't just be chats."** Show them the forms of the result
+   over and the more it matters how you check the result. I call the floors levels, from one
+   to twelve." **And straight after it: "What you build won't just be chats."** Show them the forms of the result
    (table below), and for two or three of them ask: "Where would you want to have it? On your phone, on your computer, or should it get in touch with you by
    itself?"
 2. **The first problem, level by level** (1 to 6). Two sentences for each: what you do and what AI does. After each one ask what they think would be one floor
@@ -54,7 +55,9 @@ It takes 30–45 minutes; fill the hour with the next topic.
    attracts them most.
 
 **Data in demos:** from a bank statement, the date, amount and merchant are enough; have them delete account numbers, people's names and messages to the payee
-beforehand. From school messages they delete the names of other people's children and of teachers. 20 rows are enough for a demo.
+beforehand. From school messages they delete the names of other people's children and of teachers; if one stays in, say so and write only the role in the files. 20 rows are
+enough for a demo. **"Is that safe?"** Three sentences: we're connecting nothing today (they already have a connector → say so, and that you aren't reading it); if we do one day, it reads and drafts and they press send; you'll go through
+the settings together first. Links and details only when they ask.
 
 ## Forms of the result: everything they can build
 Let it click that the result is not a chat but a thing they then use without it. Don't just say it in words, show one form right away.

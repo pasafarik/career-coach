@@ -1,6 +1,6 @@
 # Práce s AI: levely
 
-Level platí jen s funkční věcí, kterou jsi v posledních 30 dnech aspoň jednou použila a která projde důkazem levelu.
+Level platí jen s funkční věcí, která ti v posledních 30 dnech aspoň jednou posloužila a která projde důkazem levelu.
 Stavy: prokázáno (věc + důkaz) / skoro (věc je, důkaz chybí) / rozpracováno (víš jak, věc ještě není).
 Ke každému důkazu patří: vysvětli bez AI, kus sama bez AI, jak to vznikalo (zapíše kouč), dopad v číslech, kde to jde.
 
@@ -10,7 +10,7 @@ Nový level vkládá kouč těsně nad značku; existující level upraví na je
 |---|---|---|---|
 <!-- NEW-LEVEL -->
 
-## Závazky (co jsem řekla a k čemu jsem se zavázala, s datem)
+## Závazky (na čem jsme se domluvili, mými slovy a s datem)
 <!-- NEW-COMMITMENT -->
 
 ## Dimenze (0–3, mimo levely; kouč upraví číslo na řádku)
