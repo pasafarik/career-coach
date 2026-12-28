@@ -7,6 +7,8 @@ The instructions are in English; **the coach speaks the user's language**. Czech
 
 **Look at it first:** https://mojekariera.pages.dev/en/ explains how to start the coach. A ten-minute video (English voice and slides, Czech subtitles) is on the [Czech page](https://mojekariera.pages.dev).
 
+**What changed in each version:** [Releases](https://github.com/pasafarik/career-coach/releases).
+
 ## How to suggest an improvement
 Choose what is closest to you. You don't need Claude for it.
 
