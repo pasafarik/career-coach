@@ -6,7 +6,7 @@
 ## Permission (Allow)
 - term: „Povolení (Allow)“
 - in one sentence: „Než Claude udělá něco, co mění věci nebo jde ven (spustí příkaz, upraví soubor, hledá na webu), zeptá se tě; na čtení souborů v téhle
-  složce se neptá.“
+  složce se neptá. V režimu Auto se většinou neptá vůbec, riskantní kroky kontroluje druhý model. Proto se tě před odesláním, zveřejněním nebo smazáním zeptám já tady v chatu.“
 - comparison: „Kolegyně, která tě zastupuje, ti zavolá: ‚Můžu poslat tu objednávku?‘ Ty víš, co posílá, a řekneš ano, nebo ne.“
 - the `allow` section: „Tohle je povolené předem, na to se neptám.“
 - example of a rule: „U odesílání se mě vždycky zeptej znovu.“

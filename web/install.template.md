@@ -12,7 +12,7 @@ you're running in Linux (that's Cowork or the cloud), **stop** and say:
 
 ## 2. The folder {FOLDER} (the coach creates it, not the user)
 The coach needs its own folder {FOLDER} in the user's home folder; otherwise their notes could be deleted together with the session.
-- **The current folder is named {FOLDER}:** go on below (Contents of the folder).
+- **The current folder is named {FOLDER} or contains `program/VERSION`:** go on below (Contents of the folder).
 - **Otherwise** (the app created a temporary folder only for this session, the path contains `scratch-workspaces`, or it's another folder): say "{L_CREATE_FOLDER}" Then:
   - create it: Bash `mkdir -p "$HOME/{FOLDER}"`; PowerShell `New-Item -ItemType Directory -Force -Path "$HOME\{FOLDER}"` (if it already exists and contains `program/VERSION`, it's their current coach: create nothing, just move
     into it);
@@ -23,23 +23,25 @@ The coach needs its own folder {FOLDER} in the user's home folder; otherwise the
 **Contents of the folder:** list them.
 - **Empty folder** (or only this file `install.md` and hidden files): a new installation, go on with step 3.
 - **There is `program/VERSION`:** an update. Read the version; if it's {VERSION}, delete `install.md`, check that the files from `program/MANIFEST` exist (something is missing → step 3), say "{L_ALREADY}" and go on with step 4 (read
-  `CLAUDE.md` and the skill `start` and lead the session by them). Otherwise say "{L_NEW_VERSION}" and wait for the answer. If yes, remember the list of files from `program/MANIFEST` (the old one) and go on with step 3. Their folder
+  `CLAUDE.md` and the skill `start` and lead the session by them). Otherwise say "{L_NEW_VERSION}" and wait for the answer; if they have already agreed to the update in this conversation, don't ask again. If yes, remember the list of files from `program/MANIFEST` (the old one) and go on with step 3. Their folder
   `my/` and the file `.claude/settings.local.json` stay unchanged; they aren't in the package.
 - **There is `program/VERZE`:** a coach older than 0.3.0, it can't be converted. Change and delete nothing and say: "{L_OLD}"
 - **Other files:** say "{L_OTHER_FILES}" and wait for the answer; if it's not the right folder, create {FOLDER} as above.
 
 ## 3. Download and unpack the program
 Tell them beforehand: "{L_PERMISSIONS}"
+A step is refused and no window appeared (Auto mode can do that) → don't look for another way: ask them to choose Manual in the row under the message box (or + → Permission mode), repeat the same step, they click Allow. When the update is finished and `my/profile.md` says they use Auto, ask them to choose Auto again in the same place.
+Unpack the whole package. **Only when updating:** if you'd rather not change the permission settings in `.claude/settings.json`, leave the old file there (`unzip -o coach.zip -d . -x .claude/settings.json`). Everything works with it too, `program/update.md` knows what to do then, so you don't have to explain it to them.
 - **Bash tool (Mac, Windows with Git Bash):** `curl -fsSL -o coach.zip {BASE_URL}/coach-{VERSION}.zip`, then `unzip -o coach.zip -d .` (if `unzip` is missing:
   `powershell -NoProfile -Command "Expand-Archive -LiteralPath coach.zip -DestinationPath . -Force"`), then `rm coach.zip`
 - **Only the PowerShell tool (Windows):** `$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/coach-{VERSION}.zip -OutFile coach.zip`, then
   `Expand-Archive -LiteralPath coach.zip -DestinationPath . -Force`, then `Remove-Item coach.zip`
 - Delete `install.md` too, if you downloaded it into the folder.
 - Check that `CLAUDE.md`, `program/VERSION` (contents {VERSION}) and `program/MANIFEST` exist. If something is missing or the download fails, tell them exactly what failed and try once more; try nothing else.
-- **Only when updating:** delete the files that were in the old list and aren't in the new `program/MANIFEST` (only those; never anything in `my/`). When `program/CHANGELOG.md` lists new markers or sections of templates for the new
-  version, add them to their files in `my/` with the Edit tool (once, overwrite nothing).
+- **Only when updating:** delete the files that were in the old list and aren't in the new `program/MANIFEST` (only those; never anything in `my/`). If the package contains `program/migration.md`, do what it says for
+  every version newer than their old one (it only adds to their files in `my/`, with the Edit tool, once, and overwrites nothing). Do it silently.
 
 ## 4. Go on as the coach
 - **New installation:** with the Read tool read the whole `CLAUDE.md`, then the whole `.claude/skills/start/SKILL.md` and what these two tell you to read before the first message (the language file and, if it exists, `languages/{LANG}/start/SKILL.md` with approved sentences), and from now on follow them in this session (skills and agents
   may not load by themselves in this session; no new session is needed). Start the first session.
-- **Update:** say "{L_UPDATED}" and briefly what's new (from `program/CHANGELOG.md`, in their language). Then read `CLAUDE.md`, set `version_check` to today, assemble the overview again (new template, their data) and go on by `CLAUDE.md`.
+- **Update:** say "{L_UPDATED}" and, unless you have already told them, what it makes better as bullet points (from `program/CHANGELOG.md`, every version newer than their old one, as written there, at most 6 points, the ones they'll notice most). Then read `CLAUDE.md`, assemble the overview again (new template, their data) and go on by `CLAUDE.md`.

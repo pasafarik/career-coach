@@ -14,7 +14,8 @@ Checks (all must pass, otherwise nothing is packaged):
   6. instructions are in English: Czech letters only in languages/, countries/ and templates/cs/
   7. languages: every file in languages/<code>/ has its English twin and uses its headings; every language of the website has templates
   8. valid JSON, tests of the overview (node tests/test_overview.js)
-  9. the version in build-config.json = coach/program/VERSION and has an entry in CHANGELOG.md
+  9. the version in build-config.json = coach/program/VERSION and is the newest one in every list of changes
+ 10. the lists of changes are for the user: 1 to 6 short points per version, no technical words, the same number of points in every language
 """
 import argparse
 import hashlib
@@ -46,6 +47,11 @@ CZECH = re.compile(r"[ěščřžůďťňĚŠČŘŽŮĎŤŇ]")
 MARKER = re.compile(r"<!-- ?([A-Z]+-[A-Z-]+) ?-->")
 RUNTIME = ("my/overview.html", "my/reminder.ics", "my/mapping/", "my/market/", "my/portfolio/", "my/website/", "my/projects/", "my/evidence/", "my/my-", "my/cv/",
            "my/online-presence.md", "my/linkedin.md", "my/interview.md", "my/jobs/")  # created only at the user's (Write to a new file); beginnings of paths
+
+# words a beginner wouldn't understand in the list of changes (the coach reads it out to them when a new version comes)
+TECHNICAL = re.compile(r"`|\*|_|https?:|\.(?:md|js|json|py|html|zip)\b|\b(?:skill(?:y|u|ů|em|ech)?|prompt(?:s|y|u|ů|em|ech)?|tokens?|token(?:y|u|ů)|hooks?|commits?|repo(?:s|sitor\w+|zitář\w*)?|github\w*|"
+                       r"scripts?|skript\w*|templates?|šablon\w*|markers?|značk(?:y|ách|ami) v\b|manifest\w*|json|api|mcp|curl|(?:sub)?agent(?:s|i|a|y|ů|em|ech)?|bug\w*|refactor\w*|refaktor\w*|changelog\w*|"
+                       r"branch\w*|deploy\w*|terminal\w*|terminál\w*|connectors?|konektor\w*|frontmatter|regex\w*|parser\w*)\b", re.I)
 
 errors, warnings = [], []
 
@@ -197,8 +203,34 @@ def check_version():
     v = text(COACH / "program/VERSION").strip()
     if v != VERSION:
         errors.append(f"program/VERSION is {v}, build-config.json {VERSION}")
-    if f"## {VERSION}" not in text(COACH / "program/CHANGELOG.md"):
-        errors.append(f"CHANGELOG.md has no entry ## {VERSION}")
+
+
+def check_changes():
+    """The coach compares the first heading with program/VERSION and reads the points out to the user (coach/program/update.md)."""
+    lists = {p: text(p) for p in [COACH / "program/CHANGELOG.md", *sorted((ROOT / "web").glob("CHANGELOG.*.md"))]}
+    for lang in TEXTS:
+        if lang != "en" and ROOT / f"web/CHANGELOG.{lang}.md" not in lists:
+            errors.append(f"web/CHANGELOG.{lang}.md is missing")
+    counts = {}
+    for p, t in lists.items():
+        parts = re.split(r"(?m)^## ", t)[1:]
+        numbers = [re.match(r"(\d+\.\d+\.\d+) \(.+\)\n", x) for x in parts]
+        if not all(numbers):
+            errors.append(f"{rel(p)}: every heading must look like '## 1.2.3 (December 2026)'")
+            continue
+        order = [tuple(map(int, n[1].split("."))) for n in numbers]
+        if order != sorted(set(order), reverse=True) or numbers[0][1] != VERSION:
+            errors.append(f"{rel(p)}: the newest version ({VERSION}) must be first, the older ones below it")
+        for n, part in zip(numbers, parts):
+            lines = [r for r in part.splitlines()[1:] if r.strip()]
+            counts.setdefault(n[1], {})[rel(p)] = len(lines)
+            if not 1 <= len(lines) <= 6:
+                errors.append(f"{rel(p)} {n[1]}: {len(lines)} points, 1 to 6 are allowed")
+            for r in lines:
+                bad = TECHNICAL.search(r[2:])
+                if not r.startswith("- ") or len(r) > 122 or bad:
+                    errors.append(f"{rel(p)} {n[1]}: " + (f"technical word '{bad[0]}'" if bad else "every line is one point '- …', at most 120 characters") + f": {r[:60]}…")
+    errors.extend(f"list of changes {v}: the languages differ {c}" for v, c in counts.items() if len(c) != len(lists) or len(set(c.values())) != 1)
 
 
 def package(lang, out):
@@ -206,7 +238,10 @@ def package(lang, out):
     c = TEXTS[lang]
     base = BASE + ("/" + c["path"] if c["path"] else "")
     settings = json.loads(text(COACH / ".claude/settings.json"))
-    changed = {"program/LANGUAGE": lang + "\n", "program/SOURCE": base + "\n", ".claude/settings.json": json.dumps({**({"language": c["claude_language"]} if c["claude_language"] else {}), **settings}, ensure_ascii=False, indent=2) + "\n"}
+    # the look for a new version at every start (program/update.md) must not open a permission window
+    settings["permissions"]["allow"] += [f"{tool} -fsSL -m 10 -o program/new-changelog.md {base}/news.md)" for tool in ("Bash(curl", "PowerShell(curl.exe")]
+    own = ROOT / f"web/CHANGELOG.{lang}.md"
+    changed = {"program/CHANGELOG.md": text(own if own.exists() else COACH / "program/CHANGELOG.md"), "program/LANGUAGE": lang + "\n", "program/SOURCE": base + "\n", ".claude/settings.json": json.dumps({**({"language": c["claude_language"]} if c["claude_language"] else {}), **settings}, ensure_ascii=False, indent=2) + "\n"}
     names = sorted({rel(p) for p in files()} | set(changed) | {"program/MANIFEST"})
     changed["program/MANIFEST"] = "\n".join(names) + "\n"
     target = out / f"coach-{VERSION}.zip"
@@ -286,9 +321,10 @@ def check_dist(video):
         sys.exit(f"ERROR: dist differs from the list: extra {sorted(there - allowed)}, missing {sorted(allowed - there)}")
     for p in DIST.rglob("*"):
         if p.is_file() and p.suffix not in {".zip", ".mp4", ".jpg", ".bin"} and p.name != ".DS_Store":
+            t = nfc(text_of(p)).replace(CFG["github"], "")  # the address of the project itself, only in _redirects
             for w in private_words():
-                if w.search(nfc(text_of(p))):
-                    sys.exit(f"ERROR: private word '{w.search(nfc(text_of(p)))[0]}' in dist/{p.relative_to(DIST)}")
+                if w.search(t):
+                    sys.exit(f"ERROR: private word '{w.search(t)[0]}' in dist/{p.relative_to(DIST)}")
 
 
 def main():
@@ -298,7 +334,7 @@ def main():
     a.add_argument("--check", action="store_true")
     a.add_argument("--no-video", action="store_true")
     args = a.parse_args()
-    for check in (check_words, check_lengths, check_links, check_markers, check_languages, check_json_and_tests, check_version):
+    for check in (check_words, check_lengths, check_links, check_markers, check_languages, check_json_and_tests, check_version, check_changes):
         check()
     for w in warnings:
         print("WARNING: " + w)
@@ -325,8 +361,10 @@ def main():
         website(lang, out, package(lang, out), video and c["video"])
     # the website isn't indexed: a header for all files, no robots.txt on purpose (Google: noindex works only when robots.txt doesn't block the page)
     (DIST / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n", encoding="utf-8")
+    # /news.md = the newest list of changes on GitHub; the coach looks at it at every start (coach/program/update.md)
+    news = "".join(f"/{c['path'] + '/' if c['path'] else ''}news.md {CFG['github']}/{'coach/program/CHANGELOG.md' if lang == 'en' else f'web/CHANGELOG.{lang}.md'} 302\n" for lang, c in TEXTS.items())
     # addresses of version 0.2.0 (its sentence and its version check); without this Cloudflare answers them with the home page and status 200
-    (DIST / "_redirects").write_text("/instalace.md /install.md 302\n/verze.json /version.json 302\n/ZMENY.md /CHANGELOG.md 302\n", encoding="utf-8")
+    (DIST / "_redirects").write_text("/instalace.md /install.md 302\n/verze.json /version.json 302\n/ZMENY.md /CHANGELOG.md 302\n" + news, encoding="utf-8")
     if video:
         add_video()
     check_dist(video)

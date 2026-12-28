@@ -50,9 +50,9 @@ brackets is the level the example suits. Alternate areas (dimension breadth); th
 ## Mail and calendar
 - [L3] **A draft reply to a long e-mail** → a brief: what it may promise and what not → a check of the promises.
 - [L5] **Unanswered e-mails older than 3 days** → an agent reads → they check two to see if they really have no reply.
-- [L5] **A weekly plan with fixed points (work, family, after-school activities)** → calendar + task list → the user approves what gets written.
-- [L5] **Invitations and dates from school or after-school activities** → an agent extracts the dates into the calendar → approval, a check of one date.
-- [L7] **A reminder with the next step** → a routine changes the text according to the journal → only with their consent.
+- [L5] **A weekly plan with fixed points (work, family, after-school activities)** → calendar + task list → a plan as a file; the user puts into the calendar what they approve.
+- [L5] **Invitations and dates from school or after-school activities** → an agent extracts the dates into a file the user imports into the calendar → a check of one date.
+- [L7] **A reminder with the next step** → a routine writes the next step from the journal into a file and shows a notification.
 
 ## Websites
 - [L1] **Which used car for a family** → the first answer → (the car story in [levels.md](levels.md)).
@@ -73,7 +73,7 @@ brackets is the level the example suits. Alternate areas (dimension breadth); th
 - [L2] **Deciding on a bigger purchase** → AI as a thinking partner (what I need, the budget) → they challenge the first proposal.
 - [L3] **A weekly meal plan from a supermarket flyer and what is at home** → a brief with constraints (allergies, time) → a check of the constraints.
 - [L4] **Project "Family papers"** (contracts, insurance, dates) → questions with a link to the document.
-- [L5] **Payment and contract renewal dates into the calendar** → approval of every event.
+- [L5] **Payment and contract renewal dates into the calendar** → a file they import, a check of every date.
 - [L6] **An overview of energy consumption from meter readings** → a chart → one month by hand.
 
 ## Small company and online shop

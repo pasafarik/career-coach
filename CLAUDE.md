@@ -27,7 +27,7 @@ A beginner with AI, on Windows or a Mac, the Pro plan, the Sonnet model, the Cla
 - `coach/CLAUDE.md` must have under 200 lines, every `SKILL.md` under 500. Details belong in a file next to it, with a link.
 - `SKILL.md` starts with `name` and `description`; the description says when to use the skill, also in the user's words, up to 1024 characters.
 - The coach adds to files right above markers such as `<!-- NEW-ENTRY -->`. A marker used by a skill must also be in the templates, or in a pattern of the file inside the skill. Don't rename markers, data keys and files in
-  `my/`: users already have them.
+  `my/`: users already have them and an update must not break anything for them.
 - When you change what happens when, change every place that speaks about it (`coach/CLAUDE.md`, `sessions.md`, the skill).
 
 ## How to proceed
@@ -35,7 +35,8 @@ A beginner with AI, on Windows or a Mac, the Pro plan, the Sonnet model, the Cla
 2. Change as little as possible and keep the style of the text around it.
 3. Run `python3 build.py --check`. It must end with "checks: all passed". If Python 3 or Node.js is missing, install nothing and say so in the proposal; the check runs on GitHub.
 4. Try out a larger change: `python3 build.py --no-video`, unpack a zip from `dist-test/` into an empty folder outside the project and open it in a new chat. There Claude behaves as the coach.
-5. Open a pull request: what changes, why and how you tried it out.
+5. Open a pull request: what changes, why and how you tried it out, and one plain sentence for the user: what will get better for them. The coach reads such sentences out to people when a new version
+   comes, so a beginner must understand them at once.
 
 Don't change the version (`build-config.json`, `coach/program/VERSION`, `coach/program/CHANGELOG.md`), don't deploy anything to the website and don't merge the proposal into the main branch yourself. Only the maintainer does
 that.

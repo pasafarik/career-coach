@@ -46,8 +46,8 @@ Each principle: what it means · examples from the user's world · show in the f
   connection is faster, more accurate and doesn't break when the look of the page changes.
 - **Examples:** calendar through a connector instead of going through the web calendar; mail through a connector instead of forwarding e-mails into the chat; a
   spreadsheet on the drive directly instead of copying.
-- **Show in the folder:** today the reminder is a file they import into their calendar themselves (skill `start`); at level 5 they connect the calendar and the
-  text of the reminder will change by their next step. Card MCP and connector in [terms.md](terms.md).
+- **Show in the folder:** today the reminder is a file they import into their calendar themselves (skill `start`); at level 5 they connect the calendar and you
+  read from it what they have next week. Card MCP and connector in [terms.md](terms.md).
 - **Question for them:** "Where do you copy something from one app into another these days?"
 - **Watch out:** a lethal trifecta check for every connection (part C).
 - **Level:** 5.

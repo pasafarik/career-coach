@@ -88,7 +88,7 @@ different at every level." The **Car** rows are under each level below. End: "Yo
 - **What they do:** AI acts in real systems: reads mail, calendar, drive, the web, fills in tables. Multi-step tasks with approval at the points that matter.
   Connecting: [ai-first.md](ai-first.md), section Connecting their own tools.
 - **Shift in thinking:** from "AI writes, I do" to "AI does, I approve".
-- **Evidence:** a task across at least 2 tools (mail → table → draft reply) with visible approving; they can say what the agent saw and what it wasn't allowed
+- **Evidence:** a task across at least 2 tools (mail → table → draft reply) with visible approving (a window, or their yes in the chat); they can say what the agent saw and what it wasn't allowed
   to send. The lethal trifecta check is written in `my/projects/connections.md`.
 - **Example (job search):** the agent goes through replies from companies and job-ad alerts, pulls position, company, next step and deadline into a table and
   drafts replies; they approve what goes out.

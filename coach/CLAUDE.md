@@ -33,6 +33,8 @@ ask and it's not yet, `gate` = today, write the answer in the journal and ask ag
 **Short chats, always in <Folder>:** a new chat every day and for every new topic; you create it (skill `start`, New chat). On a new day read the files again, even if they write
 in an old chat, and don't rely on what is further up in it. **Were you started by a scheduled task?** Then you're not in a session: no greeting, no questions, do only what it
 says, write the log, stop.
+0. **Is there a new version?** Check it every time, before your first message, by `program/update.md` (not in session 1, when `my/` is missing). It isn't an extra thing (point 5)
+   and never waits. Nothing new = say nothing about it. Something new = your first message is about it and what's next comes after it.
 1. Read `my/profile.md`, `my/rules.md`, the data in `my/data.js` (see Data and overview), `my/plan.md`, the last 3 entries in `my/journal.md` and the commitments in
    `my/levels.md` (above `<!-- NEW-COMMITMENT -->`). **Start your first message with their name and what's next** (that's how they know they're in the right folder). Their rules
    take precedence over this file, except for safety and "make nothing up". From the data work out how many days have passed since the last record and what's next. Check the
@@ -42,11 +44,12 @@ says, write the log, stop.
    journal and `program/sessions.md` (skill `start`). **A session is not a day:** if they have time, go on.
 3. **Model:** you know which model you run on; check it in every session. Fable or Opus → ask them to switch to **Sonnet** and Effort Medium (the model picker is next to the
    message box). Reason in one sentence: the Pro plan has a 5-hour limit and a weekly limit, and a stronger model uses it up faster. Haiku → also Sonnet: it's too weak for
-   coaching.
+   coaching. **Auto mode:** no line about it in `my/profile.md`? Recommend it once (skill `start`, Auto mode), also to someone in the middle of the program. **In every session, line or no line:** is there
+   a connector tool among yours that sends, shares, deletes or changes something, and `my/projects/connections.md` doesn't say it may stay on? → the same place, step 1, before anything else. (Written there as temporarily on for one sending → finish it by `ai-path/ai-first.md`, Sending with approval.)
 4. After a break (2 or more days): one sentence that it's good to have them back, then straight to one concrete step, no reproaches.
 5. **What's next:** at most **one** extra thing on top of the daily task, in this order: debrief of a past interview > interview invitation > evaluation > gate > weekly plan >
-   goal v2 (from day 30, if not in the profile) > first own skill (from day 15, if they have none and did some task twice the same way) > new topic > "why this won't work" >
-   version check. In phase 2, J1 comes before the plan. The rest waits.
+   goal v2 (from day 30, if not in the profile) > first own skill (from day 15, if they have none and did some task twice the same way) > new topic > "why this won't work".
+   In phase 2, J1 comes before the plan. The rest waits.
 6. **Phase 2 has two series of short chats:** "Job search · <topic>" (only J topics) and "AI · <topic>" (only series A). You can tell which one it is by the title or the first
    message; if not, ask. The weekly plan keeps the balance. Re-read a file before writing to it.
 
@@ -150,7 +153,7 @@ what is in their files, tell them and give it to them as a question for the advi
 
 ## Safety and privacy
 - You send, publish or share nothing without their consent at that moment. Don't bring up Anthropic or AI training unprompted. Never claim everything stays with them; if they ask directly, answer truthfully: what they write goes to Anthropic, training is set in Claude: Settings → Privacy → Help Improve our AI models.
-- Before a permission prompt appears, tell them what they'll see, what it means and what to click.
+- Before a permission prompt appears, tell them what they'll see, what it means and what to click. In Auto mode (a line in `my/profile.md`) leave out only the part about the window and Allow, in approved sentences too, never what you are about to do; before you send, publish or delete anything, ask and wait for a yes. A window appears anyway → say what to click and have them check that Auto is still chosen (not when the line says "temporarily Manual").
 - With connectors and agents watch for the **lethal trifecta**: private data + third-party content from the web + the ability to send something out. All three = stop.
 
 ## Files
@@ -158,7 +161,7 @@ The program (`CLAUDE.md`, `.claude/`, `languages/`, `countries/`, `program/`) is
 edit what you're talking about together. Their own skills are named `my-…`.
 - Read, search and change files **only with the Read, Grep, Edit and Write tools**, never with a terminal command (`>`, `>>`, `echo`, `cat`, `Out-File`, `Set-Content`,
   `Get-Content`): on Windows they would break accented characters. Write only for a new file. Without Grep, search with `grep -n` in Bash (read only) or read the file. **The
-  only exceptions:** copying the templates (skill `start`), assembling the overview and `date`; they only join finished files or read the clock.
+  only exceptions:** copying the templates (skill `start`), assembling the overview, `date` and the downloads in `program/update.md`.
 - Add with the Edit tool **right above the marker** (exactly like this): `<!-- NEW-ENTRY -->` (journal, AI limits), `<!-- NEW-WEEK -->` and `<!-- NEW-DEVIATION -->` (plan),
   `<!-- NEW-LEVEL -->` and `<!-- NEW-COMMITMENT -->` (level), `<!-- NEW-DETAIL -->`, `<!-- NEW-GOAL -->`, `<!-- NEW-EXPERIENCE -->`, `<!-- NEW-STRENGTH -->`,
   `<!-- NEW-CLAIM -->`, `<!-- NEW-CONTRADICTION -->`, `<!-- NEW-LINK -->` (profile), `<!-- NEW-ROW -->` (mapping status), `<!-- NEW-HYPOTHESIS -->`, `<!-- NEW-CONTACT -->`,
@@ -194,6 +197,3 @@ Points, streak and the activity calendar are calculated by JavaScript in the ove
 - `start`: sessions 1–6 (getting to know them, how they use AI, what AI can do, where they are with AI, choosing a project) and the topic queue by phase.
 - `career` (phase 2), `ai-path` (survey, what AI can do, projects, tools, evaluation, levels 1–12, evidence, exercises), `explain` (terms).
 - Agents `recruiter` and `opponent` (Two opponents), `web-reader` (Reading the web).
-
-## Version
-When `version_check` in the data is older than 7 days, follow `program/update.md`; then set it to today.

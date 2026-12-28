@@ -51,7 +51,7 @@ Items marked (country file) differ by country; details: country file (`countries
 15. **Company replies from e-mail.** An agent finds employers' replies from the last 30 days and fills in the table of applications · they verify 5 rows
     against the mailbox and write down what the agent missed · L5 · `my/jobs/database.js`.
 16. **Reply to an interview invitation.** AI prepares a draft in the mailbox · sending is their click · L5.
-17. **Dates into the calendar.** Interviews and conversations with contacts go into the calendar, with a reminder of the next step · they check the date and
+17. **Dates into the calendar.** Interviews and conversations with contacts go into the calendar (a file they import), with a reminder of the next step · they check the date and
     time against the invitation · L5.
 18. **Old documents from a drive.** With a connected drive AI finds old job descriptions and reviews and pulls results out of them into the mapping · they
     approve every result · L5 · `my/mapping/04-results.md`.

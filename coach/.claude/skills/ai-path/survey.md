@@ -53,8 +53,8 @@ approach to AI. The conversation will then be shorter. If you don't want to, we'
 - **No:** "That's fine, we'll do it by talking." Explain nothing, don't persuade, don't ask for samples; in the journal "samples: doesn't want to".
 - **Yes:** write into `my/journal.md` "<date>: consent to the survey". It holds only for this survey; for new sources (mail, drive) you ask again.
 - **What you can and can't see** (say it in one sentence beforehand): you see the files in this folder and, with their permission, the Claude Code settings in
-  the home folder (`~/.claude/`: their instructions, skills, scheduled tasks). Before reading outside the folder announce the permission prompt: "I'll just
-  look at what you have there; I won't change anything. Click Allow (or a similar button)." Connectors they connected on claude.ai show up in the Code tab too
+  the home folder (`~/.claude/`: their instructions, skills, scheduled tasks). Before reading outside the folder ask and wait for a yes: "I'd also like to
+  look at Claude's settings in your home folder. I only read, I change nothing. May I?" Connectors they connected on claude.ai show up in the Code tab too
   (code.claude.com/docs/en/mcp, verified 13 Dec 2026); read nothing through them, only find out which ones there are. **You can't see** chats on claude.ai, in
   ChatGPT, Gemini or elsewhere, their memory, the mail or the drive. For a newcomer it's almost empty; write "nothing yet", not "knows nothing".
 - **2–3 samples:** "Paste two or three whole conversations with AI here, including your own messages. Delete other people's names and details first." If they

@@ -7,14 +7,14 @@
   "sentence": "Nainstaluj mi kariérního kouče. Než něco spustíš, řekni mi, že se Claude zeptá na povolení a že mám kliknout Allow. Pak stáhni soubor {BASE_URL}/install.md do téhle složky příkazem (ve Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; na Macu: curl -fsSL -o install.md {BASE_URL}/install.md), ne nástrojem na čtení webu. Přečti ho celý a postupuj přesně podle něj.",
   "install": {
    "L_WRONG_PLACE": "Kouč běží jen v aplikaci Claude v záložce **Code** na tvém počítači. Nahoře klikni na záložku Code, pak na + New a vlož tam stejnou větu znovu.",
-   "L_CREATE_FOLDER": "Založím ti složku Kariera ve tvé domovské složce a přesunu se do ní. Claude se zeptá na povolení složku vytvořit, klikni na Allow. Pak se objeví okno „Trust this workspace?“ (věříš téhle složce?), tam klikni na **Trust workspace**, ne na Cancel.",
+   "L_CREATE_FOLDER": "Založím ti složku Kariera ve tvé domovské složce a přesunu se do ní. Když se Claude zeptá na povolení složku vytvořit, klikni na Allow. Pak se objeví okno „Trust this workspace?“ (věříš téhle složce?), tam klikni na **Trust workspace**, ne na Cancel.",
    "L_CONTINUE": "Až přesun potvrdíš, napiš ‚pokračuj‘.",
    "L_PICK_FOLDER": "Klikni na + New, pod polem na zprávu vyber složku Kariera (je ve tvé domovské složce) a vlož větu z webu znovu.",
    "L_ALREADY": "Kouče už máš, jdeme dál.",
-   "L_NEW_VERSION": "Vyšla verze {VERSION}. Chceš ji nainstalovat? Tvoje poznámky zůstanou, jak jsou.",
+   "L_NEW_VERSION": "Vyšla nová verze kouče ({VERSION}) a doporučuju ti ji nainstalovat. Tvoje poznámky zůstanou, jak jsou. Nainstalujeme ji teď?",
    "L_OLD": "V téhle složce je starší verze kouče a ta se na novou převést nedá. Nic v ní neměním. Přejmenuj ji, třeba na Kariera-stara, pak klikni na + New a vlož větu z webu tam.",
    "L_OTHER_FILES": "V téhle složce už jsou jiné soubory. Je to ta správná?",
-   "L_PERMISSIONS": "Teď se tě Claude několikrát (asi čtyřikrát, při aktualizaci víckrát) zeptá na povolení: stáhnout program z webu, rozbalit ho do téhle složky, smazat stažený balíček a při aktualizaci i staré soubory programu. Pokaždé klikni na Allow. Program je sada textových souborů; nic se neinstaluje a instalace nic z tvého počítače neodesílá.",
+   "L_PERMISSIONS": "Claude se tě teď může několikrát zeptat na povolení (v režimu Auto se ptát nemusí): stáhnout program z webu, rozbalit ho do téhle složky, smazat stažený balíček a při aktualizaci i staré soubory programu. Pokaždé klikni na Allow. Program je sada textových souborů: žádná aplikace ti v počítači nepřibude a instalace z něj nic neodesílá.",
    "L_UPDATED": "Hotovo, máš verzi {VERSION}."
   },
   "page": {
@@ -54,14 +54,14 @@
   "sentence": "Install the career coach. Before you run anything, tell me that Claude will ask for permission and that I should click Allow. Then download the file {BASE_URL}/install.md into this folder with a command (on Windows: Invoke-WebRequest -UseBasicParsing -Uri {BASE_URL}/install.md -OutFile install.md; on a Mac: curl -fsSL -o install.md {BASE_URL}/install.md), not with a tool for reading the web. Read all of it and follow it exactly.",
   "install": {
    "L_WRONG_PLACE": "The coach runs only in the Claude app, in the **Code** tab on your computer. Click Code at the top, then + New, and paste the same sentence there again.",
-   "L_CREATE_FOLDER": "I'll create a folder called Career in your home folder and move there. Claude will ask for permission to create the folder, click Allow. Then a window \"Trust this workspace?\" appears; click **Trust workspace** in it, not Cancel.",
+   "L_CREATE_FOLDER": "I'll create a folder called Career in your home folder and move there. When Claude asks for permission to create the folder, click Allow. Then a window \"Trust this workspace?\" appears; click **Trust workspace** in it, not Cancel.",
    "L_CONTINUE": "Once you've confirmed the move, write 'continue'.",
    "L_PICK_FOLDER": "Click + New, choose the folder Career under the message box (it's in your home folder) and paste the sentence from the website again.",
    "L_ALREADY": "You already have the coach, let's go on.",
-   "L_NEW_VERSION": "Version {VERSION} is out. Do you want to install it? Your notes stay as they are.",
+   "L_NEW_VERSION": "There's a new version of the coach ({VERSION}) and I recommend installing it. Your notes stay as they are. Shall we install it now?",
    "L_OLD": "There's an older version of the coach in this folder and it can't be converted to the new one. I'm not changing anything in it. Rename it, for instance to Career-old, then click + New and paste the sentence from the website there.",
    "L_OTHER_FILES": "There are already other files in this folder. Is it the right one?",
-   "L_PERMISSIONS": "Claude will now ask you for permission several times (about four times, more when updating): to download the program from the website, to unpack it into this folder, to delete the downloaded package and, when updating, old program files too. Click Allow each time. The program is a set of text files; nothing gets installed and the installation sends nothing from your computer.",
+   "L_PERMISSIONS": "Claude may now ask you for permission several times (in Auto mode it may not ask at all): to download the program from the website, to unpack it into this folder, to delete the downloaded package and, when updating, old program files too. Click Allow each time. The program is a set of text files: no app is added to your computer and the installation sends nothing from it.",
    "L_UPDATED": "Done, you have version {VERSION}."
   },
   "page": {

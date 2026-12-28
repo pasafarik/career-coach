@@ -57,7 +57,7 @@ You teach what is needed right now. This table says where in the program they me
 
 | Where in the program | Term (card in terms.md) | Principle (principles.md) |
 |---|---|---|
-| Session 1: first Allow prompt, first task with AI | Permission, Tool | Every number checked against a second source |
+| Session 1: the tip about Auto mode or the first Allow prompt, first task with AI | Permission, Tool | Every number checked against a second source |
 | Session 1: progress overview | Artifact | State in files |
 | Start of a session: reading the rules and data, asking for Sonnet | Memory, Model and effort | State in files |
 | End of a session: record in `my/data.js`, refreshing the overview | Tool, Artifact | Code instead of an agent, Data are numbers |

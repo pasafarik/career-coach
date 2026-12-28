@@ -69,7 +69,7 @@ Let it click that the result is not a chat but a thing they then use without it.
 | An app on the phone | refueling and the car's fuel consumption | the Claude app, Artifacts; or a web page saved to the home screen | 6 | try saving data from the phone beforehand |
 | A website anyone can open | a page about a hobby, a portfolio, an invitation | an address on the internet | 6 | published only with their consent, without personal data |
 | A helper in mail and calendar | pulls out invoices, drafts a reply | their mail and calendar | 5 | the user does the sending |
-| An alert | the price dropped, the warranty is ending | a pop-up on the computer, an event in the calendar | 7 | the computer must be on and the app running |
+| An alert | the price dropped, the warranty is ending | a pop-up on the computer | 7 | the computer must be on and the app running |
 | A task that runs by itself | an overview of the week every Monday | a file or page waiting for them | 7 | the same |
 
 ## Patterns: one problem across the levels

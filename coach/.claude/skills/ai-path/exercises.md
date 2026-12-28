@@ -89,7 +89,7 @@ only when the app is open and the computer is awake; the app makes up for missed
 Check in the app with them whether they have it on their plan.
 1. **Demo:** set up one routine with them over their script from L6 (such as watching a price or a weekly overview of spending). The routine writes a log to
    `my/projects/<name>/log.md` (date, what it found, error yes/no) and when it fails it clearly writes "FAILED: why" instead of the result. Right after
-   creating it, run it once by hand together (the button is usually Run now) and go through the permission prompts.
+   creating it (permission mode Manual), run it once by hand together (the button is usually Run now) and go through the permission prompts.
 2. **With hints:** they design the second routine. Hints: "Where does it remember what it has already seen?" Then: "What if the source doesn't work?" Then:
    "How will you find out that it failed?"
 3. **On their own:** the routine runs for 7 days; they read the log for a minute a day. If nothing fails, rename the input file on purpose one day and verify

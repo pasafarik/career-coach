@@ -28,7 +28,7 @@
 - no: „V pořádku, uděláme to rozhovorem.“
 - journal, no: „ukázky: nechce“
 - journal, yes: „<datum>: souhlas s průzkumem“
-- before the permission prompt: „Jen se podívám, co tam máš; nic neměním. Klikni na Allow (nebo podobné tlačítko).“
+- before reading outside the folder: „Podívám se ještě do nastavení Claude ve tvé domovské složce. Jen čtu, nic neměním. Můžu?“
 - almost empty settings, how it is written: „zatím nic“
 - samples: „Vlož mi sem dvě nebo tři konverzace s AI celé, i se svými zprávami. Jména a údaje jiných lidí předem smaž.“
 - memory of other apps: „Zeptej se v té aplikaci: ‚Co si o mně pamatuješ a jak s tebou nejčastěji pracuju?‘ Odpověď si přečti, smaž, co nechceš ukázat, a

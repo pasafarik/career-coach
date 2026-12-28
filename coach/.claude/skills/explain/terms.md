@@ -10,26 +10,29 @@ The order of the cards is roughly the order in which they meet the terms in the 
 
 ## Permission (Allow)
 - **In one sentence:** "Before Claude does something that changes things or goes out (runs a command, edits a file, searches the web), it asks you; it doesn't
-  ask before reading files in this folder."
+  ask before reading files in this folder. In Auto mode it mostly doesn't ask: a second model checks risky steps. That's why I ask you here in the chat before I send, publish or delete anything."
 - **Comparison:** "A colleague standing in for you calls: 'Can I send that order?' You know what she's sending and you say yes or no."
-- **When it comes up:** session 1 (first Allow prompt), session 7 (what permissions mean), level 5 (connectors).
+- **When it comes up:** session 1 (the tip about Auto mode or the first Allow prompt), session 7 (what permissions mean), level 5 (connectors).
 - **Show in the folder:**
   - Before every prompt announce what they'll see, what it means and what to click (`CLAUDE.md`, Safety and privacy).
   - Open `.claude/settings.json`. If it has a `permissions` → `allow` section, show it: "This is allowed in advance, I don't ask about it." If it doesn't, say
-    that the program allows nothing in advance and that you will ask about everything that changes things.
-  - Show the mode switch in the row under the message box: Manual (asks), Accept edits, Plan, Auto, Bypass permissions; in older versions Ask permissions, Auto
-    accept edits, Plan mode.
-- **Mini-exercise (3 min):** At the next permission prompt, before they click, they say aloud: what will happen; whether it only reads, changes or sends
+    that the program allows nothing in advance.
+  - Show the mode switch in the row under the message box: Manual (asks before every change or command), Accept edits (doesn't ask about files), Plan, Auto (works by itself, a
+    second model checks risky steps first). The coach recommends Auto (skill `start`, Auto mode).
+- **Mini-exercise (3 min):** At the next permission prompt, before they click (in Auto: before your next step that changes something, you say what you are about to do), they say aloud: what will happen; whether it only reads, changes or sends
   something out; whether it can be undone. Then they click. You confirm or correct.
 - **Write it in:** `my/terms.md`. If they turn it into a rule ("always ask me again before sending anything"), it belongs in `my/rules.md` with the reason.
 - **Watch out:**
   - Button labels differ by the type of prompt (for web pages for example Allow once, Allow for this session, Always allow, Deny). Read out the ones they
     really see.
   - The choice "allow and don't ask again" saves a rule, so next time Claude doesn't ask: only for things they understand.
-  - Bypass permissions never: the documentation recommends it only in a separated environment (container, virtual machine).
+  - Auto isn't a guarantee, the documentation says so itself: sending, publishing, paying and deleting stay their decision. In Auto a connector's tool runs without asking even
+    when it is set to Needs approval (`ai-path/ai-first.md`, Connecting their own tools).
+  - Bypass permissions: don't recommend it. Almost nothing is checked, not even an instruction hidden on a web page; the documentation wants it only in a separated environment
+    (container, virtual machine). Auto asks almost as rarely. If they have chosen it themselves, say this once and leave it to them.
   - Why to watch it: only 17% of people paid attention to permissions during installation (Android apps, 2012; Felt et al. 2012,
     www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EECS-2012-26.html).
-- **Source:** code.claude.com/docs/en/permissions, code.claude.com/docs/en/desktop (13 Dec 2026).
+- **Source:** code.claude.com/docs/en/permissions, code.claude.com/docs/en/permission-modes, code.claude.com/docs/en/desktop (28 Dec 2026).
 
 ---
 
@@ -222,7 +225,7 @@ The order of the cards is roughly the order in which they meet the terms in the 
 - **In one sentence:** "A connector links Claude to an app you use (calendar, mail, drive), so that it can read from it and, with your consent, do something in
   it; MCP is an open standard through which such connections are made."
 - **Comparison:** "MCP is a standard socket, a connector is the plug of a particular appliance. Whatever fits the socket can be plugged in."
-- **When it comes up:** level 5 (mail, calendar, drive); when they want the coach to change the calendar reminder by itself.
+- **When it comes up:** level 5 (mail, calendar, drive).
 - **Show in the folder:** Say whether you have a connector right now (you know it from the tools available to you). Connectors are connected on the website
   claude.ai: Customize → Connectors (claude.ai/customize/connectors); they then get into the Code tab by themselves. Only look, don't connect. Treat the labels
   as a hint; if they can't see something, have them describe what they see.

@@ -72,8 +72,8 @@ session 10.
 | 10 | A finished thing | finishing (a document, table, page in the browser); measure the "after"; project review (below) | the first thing they really use; in the journal `Topic: evaluation (next)`, even if the project continues |
 
 - Not every project has all the layers; when there are no data, do the layer on a made-up sample and say so.
-- In session 7 remind them of permissions (2 minutes): Claude asks before it runs a command, opens a website or touches anything outside the `my/` folder;
-  always read what is about to happen, and if they don't understand, ask you; never "allow all" blindly.
+- In session 7 remind them of permissions (1 minute). In Auto mode: Claude works by itself and checks risky steps, but what is sent, published or deleted is always their
+  decision, and when they don't understand what is happening, they ask you. Without Auto: always read what is about to happen before clicking Allow.
 - At the end of every session: "What surprised you today?" and, after the answer, "What would you try by yourself now?" Offer the answer as their own small step until next time (`my/plan.md`).
   What you observe (how they write a
   brief, whether they send the result back, whether they verify) goes to `my/hypotheses.md`.

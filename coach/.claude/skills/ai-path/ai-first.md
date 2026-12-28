@@ -69,22 +69,26 @@ settings; for languages other than English, Google warned that the result needs 
 - Entry: what they learned and a link to the notebook go to `my/journal.md`; if it leads to interview preparation, also to the folder the skill `career` uses.
 
 ## Connecting their own tools (L4–L5)
-Verified 13 Dec 2026 in Anthropic's documentation (sources below); before connecting, check the current state with the user on the connector's page.
+Verified 13 and 28 Dec 2026 in Anthropic's documentation (sources below); before connecting, check the current state with the user on the connector's page.
 - **Where:** connectors are added on the web at claude.ai: Customize → Connectors (claude.ai/customize/connectors). They then get into the Code tab on their
   own, the app passes them to the session. Treat labels as a hint; if the user can't see something, have them describe what they see.
 - **Google:** according to Anthropic's help, Gmail, Google Calendar and Google Drive are available to all users, Gmail and Calendar explicitly on the Pro plan
   too. The help says Gmail can also send, reply and forward (outside Auto mode it asks before every action); an older connector page describes it as read-only.
-  Before you start, verify with the user on the connector's page what it is allowed to do, and set the tools that send to require approval.
+  Before you start, verify with the user on the connector's page what it is allowed to do.
 - **Microsoft (Outlook.com, Hotmail):** the Microsoft 365 connector can be connected on Pro with a personal account; it gives access to Outlook (mail,
-  calendar) and OneDrive and can also send mail and change the calendar and files. So right after connecting: claude.ai → Customize → Connectors → Microsoft
-  365 → Tool permissions → set the tools that send or change something to **Needs approval** (or Blocked).
+  calendar) and OneDrive and can also send mail and change the calendar and files.
+- **Right after connecting, every connector:** claude.ai → Customize → Connectors → its name → Tool permissions → set to **Blocked** every tool that sends, shares, deletes or changes
+  something (mail: send, reply, forward, delete; calendar: create, change, delete, respond; drive: share, change, delete). Reading stays on; creating drafts may too, if it is a separate tool.
+  Then open a new chat and check that those tools are no longer among yours.
+- **Why Blocked and not Needs approval:** in Auto mode Claude can use a connector's tool without asking even when it is set to Needs approval (code.claude.com/docs/en/permission-modes,
+  28 Dec 2026). Someone who has connected something earlier with Needs approval: go through it with them and switch it to Blocked.
 - **Work account** (company, public office): don't connect it without the employer's consent; for work accounts an administrator approves it.
 - **Order:** (1) lethal trifecta and an entry in `my/projects/connections.md`, (2) connecting, announcing what they will see and what they will click, (3) the
-  first task read-only, (4) they verify 5 results by hand, (5) only then drafts of replies, (6) sending always only after they approve it.
+  first task read-only, (4) they verify 5 results by hand, (5) only then drafts of replies (in the mailbox, or a text they copy), (6) they send it themselves.
 - **Spreadsheets:** save results as a file (CSV or Excel) to `my/projects/<name>/`. Don't promise edits to online spreadsheets through a connector until you
   have verified them with the user.
-- **Calendar and reminder:** once the calendar is connected, you can change the text of their reminder (skill `start`) to match the next step; only with their
-  consent.
+- **Calendar:** you read it through the connector; you don't write into it, because an event with guests goes to other people. New dates and a changed reminder (skill `start`): a file they
+  import into the calendar themselves, or Sending with approval below.
 
 ## Analysing their own data (L5–L6)
 - **Data they have:** a bank statement (find out with them whether their bank can export to CSV or Excel), household expenses, in phase 2 the table of
@@ -110,11 +114,14 @@ Every website is a structure that an agent can read, so code can be written for 
 ## Lethal trifecta: how to cut off one leg
 The three questions and the entry: [SKILL.md](SKILL.md). Options, from the simplest:
 - **No sending:** do the task read-only; the user copies the reply and sends it themselves.
-- **Sending with approval:** tools that send or change something on Needs approval (in the connector), and in the Code tab never "always allow" for sending.
+- **Sending with approval** (only when they really want AI to send or write into the calendar): first they switch the mode from Auto to Manual (the app
+  remembers it for the whole folder). You write into `my/projects/connections.md` "<tool>: temporarily Needs approval, back to Blocked after it is sent" and change the line in `my/profile.md` to
+  "temporarily Manual". Then they set only the sending to Needs approval (deleting and forwarding stay Blocked) and open a new chat; you announce the window, never "always allow". Right after it is sent: the tool back to Blocked, a new
+  chat, check that it is no longer among your tools, and only then Auto and both lines as they were. They change their mind → the same way back.
 - **No third-party content:** an agent that sends reads only the user's own files, not incoming mail or the web.
 - **Separate reading:** a third-party website is read by an agent that can't see the user's files (in the program, `web-reader`).
 - **Scheduled tasks:** a routine that would send messages or buy things on its own is not built; the routine prepares, the user sends. Every task has its own
-  permission mode: keep manual approval, and at the first manual run permanently allow only its specific command and writing the log, never sending. Then run
+  permission mode: in the task's form choose **Manual**, don't leave it unset and don't choose Auto (you created the task with a tool → they open Scheduled → the task → Edit and choose Manual before the first run); at the first manual run permanently allow only its specific command and writing the log, never sending. Then run
   it a second time and verify that it finished without asking.
 
 ## Own rules and `my-…` skills

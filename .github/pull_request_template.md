@@ -1,5 +1,7 @@
 **What changes and why:**
 
+**What the user will notice (one plain sentence, no technical words):**
+
 **How I tried it out:**
 
 - [ ] There are no names, personal data or anything internal from companies.
