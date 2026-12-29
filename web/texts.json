@@ -42,6 +42,7 @@
    ],
    "need": "Co potřebuješ",
    "needText": "Aplikaci <a href=\"https://claude.com/download\">Claude</a> pro Windows nebo Mac s tarifem Pro. Tvoje poznámky jsou soubory ve složce Kariera na tvém počítači. Kouč je čte přes Claude a přehled pokroku ukládá jako soukromou stránku ve tvém účtu Claude.",
+   "stageText": "Kouč funguje a dál se ladí. Když vyjde nová verze, řekne ti to sám.",
    "version": "Verze",
    "news": "Co je nového"
   }
@@ -89,6 +90,7 @@
    ],
    "need": "What you need",
    "needText": "The <a href=\"https://claude.com/download\">Claude</a> app for Windows or Mac with the Pro plan. Your notes are files in the folder Career on your computer. The coach reads them through Claude and saves the progress overview as a private page in your Claude account.",
+   "stageText": "The coach works and is still being improved. When a new version comes out, it will tell you.",
    "version": "Version",
    "news": "What's new"
   }

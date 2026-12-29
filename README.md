@@ -1,4 +1,4 @@
-# Career Coach
+# Career Coach (beta)
 
 A program for the Claude app (Code tab). It leads a person who is afraid that AI will replace them to a job where they are the one bringing AI in, and can prove what it achieved. It is written for someone who
 is just starting with AI and has no technical background.
@@ -7,7 +7,7 @@ The instructions are in English; **the coach speaks the user's language**. Czech
 
 **Look at it first:** https://mojekariera.pages.dev/en/ explains how to start the coach. A ten-minute video (English voice and slides, Czech subtitles) is on the [Czech page](https://mojekariera.pages.dev).
 
-**What changed in each version:** [Releases](https://github.com/pasafarik/career-coach/releases).
+**Beta:** the coach works and is still being improved. **What changed in each version:** [Releases](https://github.com/pasafarik/career-coach/releases).
 
 ## How to suggest an improvement
 Choose what is closest to you. You don't need Claude for it.

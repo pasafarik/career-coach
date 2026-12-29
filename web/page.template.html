@@ -12,6 +12,7 @@
   .wide { width: 100%; max-width: 1120px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
   h1 { margin: 0; font-size: clamp(40px, 4.5vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+  .beta { display: inline-block; vertical-align: middle; position: relative; top: -4px; margin-left: 8px; padding: 6px 14px; border-radius: 980px; background: #3a2a0a; color: #ff9f0a; font-size: 18px; line-height: 1.2; font-weight: 600; letter-spacing: 0; }
   .lead { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 500; color: #a1a1a6; max-width: 820px; }
   .tiles { display: flex; flex-wrap: wrap; gap: 16px; }
   .card { border-radius: 28px; background: #1c1c1e; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
@@ -37,7 +38,7 @@
 <body>
 <main>
   <div class="wide head">
-    <h1>{title}</h1>
+    <h1>{title}{BADGE}</h1>
     <p class="lead">{lead}</p>
   </div>
 {VIDEO}  <div class="wide tiles">
@@ -62,7 +63,7 @@
       </section>
     </div>
   </div>
-  <footer class="wide">{version} {VERSION} · <a href="CHANGELOG.md">{news}</a>{OTHER_LANGUAGES}</footer>
+  <footer class="wide">{version} {VERSION}{STAGE} · <a href="CHANGELOG.md">{news}</a>{OTHER_LANGUAGES}</footer>
 </main>
 <script>
   document.getElementById("copy").addEventListener("click", async (e) => {

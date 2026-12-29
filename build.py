@@ -269,7 +269,9 @@ def website(lang, out, base, video):
     others = "".join(f' · <a href="/{TEXTS[o]["path"]}{"/" if TEXTS[o]["path"] else ""}">{TEXTS[o]["page"]["subtitles"]}</a>' for o in TEXTS if o != lang)
     film = ('  <div class="wide video">\n    <video controls preload="metadata" poster="uvod.jpg" playsinline>\n      <source src="uvod.mp4" type="video/mp4">\n'
             f'      <track kind="subtitles" srclang="{lang}" label="{p["subtitles"]}" src="uvod.cs.vtt" default>\n    </video>\n  </div>\n') if video else ""
+    stage = CFG["stage"]  # "Beta" next to the name; an empty text = no label
     page = fill(text(ROOT / "web/page.template.html"), {
+        "BADGE": f' <span class="beta">{stage}</span>' if stage else "", "STAGE": f" {stage}. {p['stageText']}" if stage else "",
         "VIDEO": film, "STEPS": items(p["steps"], 8), "WHAT": items(p["whatItems"], 10), "SENTENCE": html.escape(sentence), "OTHER_LANGUAGES": others, "LANG": lang, "VERSION": VERSION,
         "COPIED_JS": json.dumps(p["copied"], ensure_ascii=False), "SELECT_JS": json.dumps(p["select"], ensure_ascii=False), **{k: v for k, v in p.items() if isinstance(v, str)}})
     for name, t in (("install.md", install), ("index.html", page)):
